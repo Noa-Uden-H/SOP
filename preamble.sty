@@ -1,0 +1,255 @@
+\NeedsTeXFormat{LaTeX2e} % Pakken skal bruge formatet LaTeX2e
+\ProvidesPackage{preamble}[16/11/2023. Pakken indeholder grundlæggende ting som bruges til at skrive dokumenter] 
+% Deklarerer en ny pakke som kaldes preamble. I [] kan man skrive noget info om pakken.
+
+%------------------------------%
+%---- Grundlæggende pakker ----%
+%------------------------------%
+\usepackage[table,dvipsnames,svgnames,x11names]{xcolor} % Helveds masse farver, s 38-40 heri: https://mirrors.dotsrc.org/ctan/macros/latex/contrib/xcolor/xcolor.pdf
+\usepackage[danish]{babel} % Ændrer nogle predefinerede ting til dansk sprog som indholdsfortegnelsens titel, dato etc
+\usepackage[T1]{fontenc} % font encoding, ikke vigtigt at vide hvad den gør/kan bruges til men vigtig at have
+\usepackage[margin=2.5cm,top=3cm,bottom=3cm]{geometry} % Sætter sidemargener, top og bund margener.
+\usepackage{calc} % Grundlæggende pakke som mange andre bygger på
+\usepackage[utf8]{inputenc}
+
+\usepackage{multicol}
+
+\usepackage{textgreek}
+
+\usepackage[version=4]{mhchem}
+%-------------------------------%
+%---- Matematik, Kemi, Fysik ---%
+%-------------------------------%
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools} % Pakker som muliggør brugen af mange symboler og funktioner vedrørende matematik
+\usepackage{nicefrac}
+\usepackage{siunitx} % Fysikpakke til at skrive enheder, \SI{tal}{enhed}, \unit{enhed}, \num{tal}
+\usepackage{upgreek} % For at skrive kemiske formler, redox ligninger, tegne organiske forbindelser m.m.
+\usepackage{plimsoll} % Plimsoll logo (termodynamik) symbol: \plimsoll or \stst
+
+%---------------------------%
+%---- Figurer, Billeder ----%
+%---------------------------%
+\usepackage{graphicx,svg} % Indsæt billeder med forskellige filtyper, \includegraphics[arg]{fil} og \includesvg[arg]{fil}
+\usepackage{wrapfig} % 'Wrappe' figurer i tekster med \begin{wrapfig}{l/r} \end{wrapfig}
+\usepackage{caption} % Lave undertekster til figurer
+\usepackage{outlines} % outline-environment
+\usepackage{float}
+
+\usepackage{tcolorbox}
+
+\addto\captionsdanish{\renewcommand{\figurename}{Fig.}} % Ændrer hvad figurers undertekster kaldes: Fig. i stedet for default Figur
+
+%--------------------------%
+%---- Dokument Æstetik ----%
+%--------------------------%
+\usepackage{ragged2e} % Vigtig til text-alignment: \Centering, \RaggedRight, \RaggedLeft, \justifying
+\usepackage{setspace} % \doublespacing, \onehalfspacing, \singlespacing & \begin{spacing}{linestretch}
+
+%-- Skriftstørrelse og symboler --%
+\usepackage{anyfontsize} % \fontsize{x pt}{1.2*x pt}
+\usepackage{fontawesome} % Kæmpe pakke med enormt mange symboler
+
+%-- Sidetal, sidehoved --%
+\usepackage{fancyhdr} % Hovedpakke for tilpasning af sidehoved
+\usepackage{lastpage} % \pageref{LastPage}
+\fancyhf{}
+
+%-- Simpelt eksempel/skabelon --%
+\fancypagestyle{basic}{
+    \fancyfoot[L]{Noa Boserup} % Navn
+    \fancyfoot[R]{Side \thepage\ af \pageref{LastPage}} % Sidetal
+    \renewcommand{\headrulewidth}{0.0pt} % Fjern toplinje
+    \renewcommand{\footrulewidth}{0.1pt} % Bundlinje
+}
+
+\pagestyle{basic} % Vælg pagestyle til brug
+
+\usepackage{lipsum} % Lorem ipsum
+\usepackage{emptypage}
+
+%-----------------------------------------%
+%---- Pakker til Vektorgrafik i LaTeX ----%
+%-----------------------------------------%
+\usepackage{tikz} % TikZ ist kein Zeichenprogrammen. Vektorgrafik i LaTeX. Hovedpakke som de fleste grafiske pakker er baseret på denne.
+\usepackage{tikzpagenodes} % Kan bruge bestemte koordinater på siden
+\usepackage[american,RPvoltages]{circuitikz} % Tegne elektriske kredsløb
+% Fine standardindstillinger til elektriske kredsløb
+\ctikzset{label/align = smart}
+\ctikzset{bipoles/length=1.4cm}
+\ctikzset{bipoles/resistor/height=.3}
+\tikzstyle{every node}=[font=\small]
+
+\usepackage{pgfplots} % Plotting mm. i LaTeX med TikZ
+\pgfplotsset{compat=newest} % Version af PGF
+
+\usepackage{pict2e} % Forbedrer nogle symboler ift. default LaTeX
+\usepackage{tkz-euclide} % Tillæg til TikZ
+
+%-- Ekstra pakker fra TikZ-bibliotek --%
+\usetikzlibrary{calc,positioning,calligraphy}
+% Mange flere underbiblioteker: 
+% calc, positioning, shapes, shapes.geometric, arrows, arrows.meta, decorations.pathreplacing, decorations.pathmorphing, calligraphy, quotes, angles, external, intersections, patterns, patterns.meta, shadows, math, perspective, fadings, circuits.logic.US, circuits.ee.IEC
+
+%-- Ekstra pakker fra PGF --%
+\usepgfplotslibrary{fillbetween}
+
+% #1: line spacing (ex 1.15)
+\newcommand{\globalspacing}[1]{
+    \setstretch{#1}
+}
+
+%--------------------------------%
+%---- Længder og andre sager ----%
+%--------------------------------%
+% Paragraf indrykning og mellemrum
+\setlength{\parindent}{0pt} % indrykning
+\setlength{\parskip}{0pt} % vertikalt mellemrum
+
+% Globale længder for tabeller
+\setlength{\arrayrulewidth}{0.1mm}
+\setlength{\tabcolsep}{15pt}
+\renewcommand{\arraystretch}{2}
+
+%-------------------------------%
+%---- Selvlavede kommandoer ----%
+%-------------------------------%
+\DeclareMathSymbol{*}{\mathbin}{symbols}{"01} % Erstatter * with \cdot
+\newcommand*{\e}{\mathrm{e}} % eulers tal
+\newcommand{\molar}{\scriptsize\text{M}\normalsize} % molær (eng: molar): aktuel stofmængdekoncentration
+\newcommand{\parend}{\par\vspace{0.15cm}\noindent}
+% d
+\newcommand{\dd}{\ensuremath{\textrm{d}}}
+% d(#1)/d(#2)
+\newcommand{\diff}[2]{\ensuremath{\frac{\textrm{d}#1}{\textrm{d}#2}}}
+
+% Lav endelig selv flere kommandoer til eget behov: Syntax er:
+% \newcommand{\kommando navn}[antal inputs {fx 3}]{udførelse}
+% Kommandoers argumenter kan bruges i dens udførelse ved at angive den med #1 for argument 1, #2 for argument 2 osv. Eksempel på kommando:
+\newcommand{\division}[2]{\ensuremath{\frac{#1}{#2}}}
+% \ensuremath{} er nødvendigt så compileren ved at det kommer til at være i mathmode. Ellers går den amok fordi at der bruges en kommando exclusiv til mathmode (\frac{}{}).
+% NOTE: Man kan ikke bruge tal, ÆØÅ eller mellemrum i kommandoer
+
+%-------------------------%
+%---- Hyperlinks m.m. ----%
+%-------------------------%
+\usepackage{hyperref,hypcap}
+\definecolor{linkBlue}{RGB}{34,0,204} % ikonisk blå farve for links
+\hypersetup{
+    colorlinks,
+    citecolor=black, 
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=linkBlue,
+    % Metadata om pdf
+    pdftitle={PDF Titel},
+    pdfauthor={Forfatter},
+    pdfsubject={Emne},
+    pdfkeywords={Søgeord},
+}
+% Kommandoer for at ændre metadata nemmere
+\newcommand\pdftitle[1]{\hypersetup{pdftitle={#1}}}
+\newcommand\pdfauthor[1]{\hypersetup{pdfauthor={#1}}}
+\newcommand\pdfsubject[1]{\hypersetup{pdfsubject={#1}}}
+\newcommand\pdfkeywords[1]{\hypersetup{pdfkeywords={#1}}}
+
+%-------------------------------------------------%
+%---- Modifikationer til Indholdsfortegnelsen ----%
+%-------------------------------------------------%
+% Ændring i mellemrum mellem TOC elementer (prøv evt selv at ændre 0, 2 og 5 til andre værdier)
+\makeatletter
+\pretocmd{\subsubsection}{\addtocontents{toc}{\protect\addvspace{0\p@}}}{}{}
+\pretocmd{\subsection}{\addtocontents{toc}{\protect\addvspace{2\p@}}}{}{}
+\pretocmd{\section}{\addtocontents{toc}{\protect\addvspace{5\p@}}}{}{}
+\makeatother
+
+% Fyld Sections i TOC med ......
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% Sæt pagestyle på TOC's første side (LaTeX har problemer med selv at gøre dette)
+\newcommand{\tocpagestyle}[1]{
+    \AtBeginDocument{\addtocontents{toc}{\protect\thispagestyle{#1}}} 
+}
+\tocpagestyle{basic}
+
+% Ændring af titel på indholdsfortengelsen
+\addto\captionsdanish{
+    \renewcommand*{\contentsname}{
+    Indhold
+    }
+}
+
+% Kommando til at ændre TOC titel
+\newcommand{\toctitle}[1]{
+\addto\captionsdanish{
+  \renewcommand*{\contentsname}
+  {#1
+  }}
+}
+
+% Længde mellem tal og tekst i TOC
+\setlength\cftsubsecnumwidth{1cm}
+
+%-------------------------------%
+%---- Bibliografi med LaTeX ----%
+%-------------------------------%
+\usepackage{natbib} % Pakke til bibliografi, en anden er BibTeX
+\usepackage[nottoc,notlof,notlot,numbib]{tocbibind} % Tilbøj bibliografi til TOC
+\bibliographystyle{dk-apali} % Bibliografi format
+\setlength{\bibsep}{0.3cm} % Længde mellem entries
+\setcitestyle{authoryear, open={(},close={)},aysep={,}} % Format
+
+\newcommand{\bib}[1]{
+    \bibliography{#1}
+} % Kaldning af bibliografi i dokument
+
+% Kommando for at ændre titel på bibliografien
+\newcommand{\bibtitle}[1]{
+    \addto\captionsdanish{
+        \renewcommand{\bibname}{#1} % Change bibliography title
+    }
+}
+
+%-- Citering --%
+% Man laver et eksternt dokument til venstre og skriver den i \bibliography{fil}
+% Bibliografi-filen har altid filtypen .bib
+% Entries/elementer i bibliografien skrives på en nøjagtig måde.
+% Man refererer til en kilde med \citep{kildenavn} for at få en citering som (navn, år). 
+% Man kan citere flere kilder på en gang: \citep{kildenavn1,kildenavn2} => (navn1, år1; navn2, år2).
+
+%--------------------------%
+%---- Fodnoter i LaTeX ----%
+%--------------------------%
+\usepackage[symbol]{footmisc}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+% Hvis man vil bruge dagger som symbol: 
+% \footnote[2]{indhold}
+
+%--------------------------%
+%------ Code snippets -----%
+%--------------------------%
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    frame=single
+}
+
+\lstset{style=mystyle}
+
+%--------------------------%
+%----- Custom commands-----%
+%--------------------------%
+\newcommand{\ans}[1]{\underline{\underline{#1}}}
+\newcommand{\grp}[1]{\mathrm{\mathbf{#1}}}
+
+\endinput % Preamble slutter her med denne kommando
