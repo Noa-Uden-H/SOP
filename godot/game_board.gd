@@ -1,7 +1,7 @@
 extends Control
-var board: Array = []
+var board: Array[Array] = []
 var board_size: int
-var solved_state: Array
+var solved_state: Array[Array]
 
 @onready var column = $GameBoardColumn
 
@@ -26,9 +26,9 @@ func fill_board(tile_order: Array) -> void:
 		row.name = "GameBoardRow" + str(i)
 		column.add_child(row)
 		for j in range(board_size):
-			board[i].append(tile_order[index])
 			var tile = Tile.new()
 			tile.create(tile_order[index],Color(1,0,1,1))
 			get_node("GameBoardColumn/GameBoardRow"+str(i)).add_child(tile)
+			board[i].append(tile)
 			
 			index += 1
