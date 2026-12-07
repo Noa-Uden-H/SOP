@@ -3,8 +3,10 @@ var board: Array = []
 var board_size: int
 var solved_state: Array
 
+@onready var column = $GameBoardColumn
+
 func _ready() -> void:
-	initialize_board(10)
+	initialize_board(7)
 	solved_state = board.duplicate_deep()
 	#print(solved_state)
 	#print(board)
@@ -20,6 +22,13 @@ func fill_board(tile_order: Array) -> void:
 	var index: int = 0
 	for i in range(board_size):
 		board.append([])
+		var row = HBoxContainer.new()
+		row.name = "GameBoardRow" + str(i)
+		column.add_child(row)
 		for j in range(board_size):
 			board[i].append(tile_order[index])
+			var tile = Tile.new()
+			tile.create(tile_order[index],Color(1,0,1,1))
+			get_node("GameBoardColumn/GameBoardRow"+str(i)).add_child(tile)
+			
 			index += 1
