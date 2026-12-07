@@ -29,8 +29,8 @@ func initialize_board() -> void:
 		
 		for j in range(board_size):
 			var tile = Tile.new()
-			tile.create(numbers[index],_calculate_color(j,i))
-			get_node("GameBoardColumn/GameBoardRow"+str(i)).add_child(tile)
+			tile.create(numbers[index], _calculate_color(j,i))
+			column.get_child(i).add_child(tile) # Add tile as child of HBox with index 'i'
 			
 			board[i].append(tile)
 			index += 1
@@ -59,7 +59,30 @@ func move_row(row_index: int, direction: int) -> void:
 	
 	var tile_index = 0 if direction == -1 else -1
 	direction = -1 if direction == -1 else 0
+	#Either move last child to the front or the first child to the back, effectively shifting the row
 	row.move_child(tiles_in_row[tile_index],direction)
+	
+	board[row_index] = row.get_children() # Set row in board to reflect updated board
 
-func move_col(col_index) -> void:
-	pass
+func move_col(col_index: int, direction: int) -> void:
+	var tiles: Array[Tile]
+	for row: HBoxContainer in column.get_children():
+		var tile = row.get_child(col_index)
+		tiles.append(tile)
+		row.remove_child(tile)
+	
+	var moved_tiles: Array[Tile]
+	if direction == 1:
+		moved_tiles = tiles.slice(0,-1)
+		moved_tiles.push_front(tiles[-1])
+	elif direction == -1:
+		moved_tiles = tiles.slice(1)
+		moved_tiles.push_back(tiles[0])
+	else:
+		moved_tiles = tiles
+	
+	var i = 0
+	for row in column.get_children():
+		row.add_child(moved_tiles[i])
+		row.move_child(moved_tiles[i],col_index)
+		i += 1

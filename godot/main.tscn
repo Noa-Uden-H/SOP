@@ -17,20 +17,35 @@ layout_mode = 0
 offset_top = 8.0
 offset_right = 40.0
 offset_bottom = 8.0
-columns = 2
 
 [node name="GameBoard" parent="GridContainer" unique_id=1843260824 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
 board_size = 5
 color_fade_strength = 2.0
 
-[node name="Button1" type="Button" parent="GridContainer" unique_id=264751984]
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer" unique_id=350633524]
 layout_mode = 2
-text = "+1 test"
 
-[node name="Button2" type="Button" parent="GridContainer" unique_id=2000669934]
+[node name="row2_1" type="Button" parent="GridContainer/HBoxContainer" unique_id=264751984]
 layout_mode = 2
-text = "-1 test"
+text = "Row 2, +1"
 
-[connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button1_pressed"]
-[connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]
+[node name="row2_n1" type="Button" parent="GridContainer/HBoxContainer" unique_id=2000669934]
+layout_mode = 2
+text = "Row 2, -1"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="GridContainer" unique_id=349879096]
+layout_mode = 2
+
+[node name="col2_1" type="Button" parent="GridContainer/HBoxContainer2" unique_id=1474405773]
+layout_mode = 2
+text = "Col 2, +1"
+
+[node name="col2_n1" type="Button" parent="GridContainer/HBoxContainer2" unique_id=1785442233]
+layout_mode = 2
+text = "Col 2, -1"
+
+[connection signal="pressed" from="GridContainer/HBoxContainer/row2_1" to="." method="_on_row_2_1_pressed"]
+[connection signal="pressed" from="GridContainer/HBoxContainer/row2_n1" to="." method="_on_row_2_n_1_pressed"]
+[connection signal="pressed" from="GridContainer/HBoxContainer2/col2_1" to="." method="_on_col_2_1_pressed"]
+[connection signal="pressed" from="GridContainer/HBoxContainer2/col2_n1" to="." method="_on_col_2_n_1_pressed"]
