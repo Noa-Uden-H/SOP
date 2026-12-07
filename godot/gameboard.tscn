@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7al5mialwvrc" path="res://game_board.gd" id="1_kv177"]
 
-[node name="GameBoard" type="Control" unique_id=1155522621]
-layout_mode = 3
+[node name="GameBoard" type="MarginContainer" unique_id=130051308]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,6 +11,4 @@ grow_vertical = 2
 script = ExtResource("1_kv177")
 
 [node name="GameBoardColumn" type="VBoxContainer" parent="." unique_id=298145522]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
