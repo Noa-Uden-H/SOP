@@ -81,8 +81,9 @@ func move_col(col_index: int, direction: int) -> void:
 	else:
 		moved_tiles = tiles
 	
-	var i = 0
-	for row in column.get_children():
-		row.add_child(moved_tiles[i])
-		row.move_child(moved_tiles[i],col_index)
-		i += 1
+	var rows: Array[Node] = column.get_children()
+	for i in board_size:
+		var tile = moved_tiles[i]
+		rows[i].add_child(moved_tiles[i])
+		rows[i].move_child(moved_tiles[i], col_index)
+		board[i][col_index] = moved_tiles[i]
