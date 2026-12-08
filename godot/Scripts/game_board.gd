@@ -4,19 +4,40 @@ var board: Array[Array] = []
 var solved_state: Array[Array]
 
 @export var color_fade_origin: StringName = &"TL"
-@export var color_fade_strength: float = 0.1
+var color_fade_strength: float
+
+var _x_offset: float = 0.0
+var _y_offset: float = 0.0
+var _x_step: float
+var _y_step: float
 
 @onready var column = $GameBoardColumn
 
 func _ready() -> void:
+	_setup_fade()
 	initialize_board()
 	solved_state = board.duplicate_deep()
 	#print(solved_state)
 	#print(board)
 
 
+func _setup_fade() -> void:
+	color_fade_strength = 1.0/board_size
+	_x_step = color_fade_strength
+	_y_step = color_fade_strength
+	
+	var _flip_x: bool = true if color_fade_origin.ends_with("R") else false
+	var _flip_y: bool = true if color_fade_origin.begins_with("B") else false
+	
+	if _flip_x:
+		_x_step = -color_fade_strength
+		_x_offset = 1.0
+	if _flip_y:
+		_y_step = -color_fade_strength
+		_y_offset = 1.0
+
+
 func initialize_board() -> void:
-	color_fade_strength = clampf(color_fade_strength, 0.01, 1.0/(board_size))
 	var numbers = range(1, board_size**2+1, 1)
 	
 	var index: int = 0
@@ -30,27 +51,29 @@ func initialize_board() -> void:
 		for j in range(board_size):
 			var tile = Tile.new()
 			tile.create(numbers[index], _calculate_color(j,i))
-			column.get_child(i).add_child(tile) # Add tile as child of HBox with index 'i'
+			row.add_child(tile) # Add tile as child of HBox with index 'i'
 			
 			board[i].append(tile)
 			index += 1
 
 func _calculate_color(x: int, y: int) -> Color:
-	# Removes lightest color based on direcion
-	x = x+1 if color_fade_origin.ends_with("R") else x
-	y = y+1 if color_fade_origin.begins_with("B") else y
+	var green = _x_offset + ((x + _x_offset) * _x_step)
+	var blue = _y_offset + ((y + _y_offset) * _y_step)
+	# green = _x_start + ((x + _x_offset) * _x_step)
 	
-	# x controls green, y controls blue
-	match color_fade_origin:
-		&"TL":
-			return Color(1,(x*color_fade_strength),(y*color_fade_strength))
-		&"TR":
-			return Color(1,1-(x*color_fade_strength),(y*color_fade_strength))
-		&"BL":
-			return Color(1,(x*color_fade_strength),1-(y*color_fade_strength))
-		&"BR":
-			return Color(1,1-(x*color_fade_strength),1-(y*color_fade_strength))
-	return Color()
+	# Removes lightest color based on direcion
+	#x = x+1 if _flip_x else x
+	#y = y+1 if _flip_y else y
+	
+	# Calculate color, x controls green, y controls blue
+	#var green = x*color_fade_strength
+	#var blue = y*color_fade_strength
+	
+	# Flip fade direction
+	#green = (1-0 - green) if _flip_x else green
+	#blue = (1-0 - blue) if _flip_y else blue
+	
+	return Color(1, green, blue)
 
 
 func move_row(row_index: int, direction: int) -> void:
