@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b3waueu0ahowq"]
+
+[ext_resource type="Script" uid="uid://c6mc0knttlsmw" path="res://Scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dci8fgy4p1wt" path="res://Scenes/gameboard.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Control" unique_id=743192957]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=799354364]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 8.0
+columns = 3
+
+[node name="Filler1" type="Control" parent="GridContainer" unique_id=1974466156]
+layout_mode = 2
+
+[node name="ControlsTop" type="HBoxContainer" parent="GridContainer" unique_id=927733766]
+layout_mode = 2
+
+[node name="Filler2" type="Control" parent="GridContainer" unique_id=1519630088]
+layout_mode = 2
+
+[node name="ControlsLeft" type="VBoxContainer" parent="GridContainer" unique_id=1136156334]
+layout_mode = 2
+
+[node name="GameBoard" parent="GridContainer" unique_id=1843260824 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+board_size = 5
+color_fade_strength = 2.0
+
+[node name="ControlsRight" type="VBoxContainer" parent="GridContainer" unique_id=548705736]
+layout_mode = 2
+
+[node name="Filler3" type="Control" parent="GridContainer" unique_id=1106526135]
+layout_mode = 2
+
+[node name="ControlsBottom" type="HBoxContainer" parent="GridContainer" unique_id=1308183768]
+layout_mode = 2
+
+[node name="Filler4" type="Control" parent="GridContainer" unique_id=1860774635]
+layout_mode = 2
