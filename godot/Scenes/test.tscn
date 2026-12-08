@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://drukiukaowl1t"]
+
+[ext_resource type="PackedScene" uid="uid://dci8fgy4p1wt" path="res://Scenes/gameboard.tscn" id="1_lc1oi"]
+
+[node name="Test" type="Control" unique_id=1011601580]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=696992994]
+layout_mode = 0
+columns = 2
+
+[node name="GameBoard" parent="GridContainer" unique_id=130051308 instance=ExtResource("1_lc1oi")]
+layout_mode = 2
+board_size = 3
+
+[node name="GameBoard2" parent="GridContainer" unique_id=1984623564 instance=ExtResource("1_lc1oi")]
+layout_mode = 2
+board_size = 3
+color_fade_origin = &"TR"
+
+[node name="GameBoard3" parent="GridContainer" unique_id=1579716150 instance=ExtResource("1_lc1oi")]
+layout_mode = 2
+board_size = 3
+color_fade_origin = &"BL"
+
+[node name="GameBoard4" parent="GridContainer" unique_id=888324494 instance=ExtResource("1_lc1oi")]
+layout_mode = 2
+board_size = 3
+color_fade_origin = &"BR"

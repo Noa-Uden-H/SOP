@@ -20,7 +20,7 @@ func _ready() -> void:
 	#print(solved_state)
 	#print(board)
 
-
+#Flips the direction of the fade based on the color_fade_origin
 func _setup_fade() -> void:
 	color_fade_strength = 1.0/board_size
 	_x_step = color_fade_strength
@@ -38,6 +38,7 @@ func _setup_fade() -> void:
 
 
 func initialize_board() -> void:
+	board.clear()
 	var numbers = range(1, board_size**2+1, 1)
 	
 	var index: int = 0
@@ -57,22 +58,13 @@ func initialize_board() -> void:
 			index += 1
 
 func _calculate_color(x: int, y: int) -> Color:
+	# Calculate color, x controls green, y controls blue
+	# Removes lightest color if flipped (x+_x_offset), and flips the direction (_x_offset + (a*_x_step)
+
+	# If a direction is flipped, the calculation will work out to: 1+(x+1*-x_step)
+	# Without flip: 0+(x+0*x_step) = x*x_step
 	var green = _x_offset + ((x + _x_offset) * _x_step)
 	var blue = _y_offset + ((y + _y_offset) * _y_step)
-	# green = _x_start + ((x + _x_offset) * _x_step)
-	
-	# Removes lightest color based on direcion
-	#x = x+1 if _flip_x else x
-	#y = y+1 if _flip_y else y
-	
-	# Calculate color, x controls green, y controls blue
-	#var green = x*color_fade_strength
-	#var blue = y*color_fade_strength
-	
-	# Flip fade direction
-	#green = (1-0 - green) if _flip_x else green
-	#blue = (1-0 - blue) if _flip_y else blue
-	
 	return Color(1, green, blue)
 
 
@@ -107,6 +99,6 @@ func move_col(col_index: int, direction: int) -> void:
 	var rows: Array[Node] = column.get_children()
 	for i in board_size:
 		var tile = moved_tiles[i]
-		rows[i].add_child(moved_tiles[i])
-		rows[i].move_child(moved_tiles[i], col_index)
-		board[i][col_index] = moved_tiles[i]
+		rows[i].add_child(tile)
+		rows[i].move_child(tile, col_index)
+		board[i][col_index] = tile
