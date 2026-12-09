@@ -10,9 +10,9 @@
 \begin{document}
 \pagenumbering{gobble}
 
-% ----------------------- %
-% -- Opgaveformulering -- %
-% ----------------------- %
+% ------------------------------------------- %
+% ------------ Opgaveformulering ------------ %
+% ------------------------------------------- %
 \section*{Kombinationspuslespil}
 Ernö Rubik opfandt i 1974 et legetøj, som han i 1980 begyndte at sælge i butikker under navnet "Rubik's Cube" (dansk: Rubiks Terning) (Rubiks.com, 2026). Det er et 3-dimentionelt kombinationspuslespil, som består af 6 sider med 3x3 felter. Siderne kan drejes og dermed skabe et væld af kombinationer – deraf navnet. Der findes mange forskellige kombinationspuslespil i vidt forskellige udformninger og størrelser. På trods af forskellighederne af disse puslespil bliver de stadig kategoriseret under samme betegnelse.
 Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at finde en løsningsalgoritme, der kan implementeres i et computerprogram, og hvor meget af denne teori kan genanvendes?
@@ -30,18 +30,18 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 
 \thispagestyle{empty}
 \newpage
-% ------------ %
-% -- Resume -- %
-% ------------ %
+% ---------------------------------------------------- %
+% ---------------------- Resume ---------------------- %
+% ---------------------------------------------------- %
 \section*{Resume}
 \lipsum[1]
 
 
 \thispagestyle{empty}
 \newpage
-% ------------- %
-% -- Forside -- %
-% ------------- %
+% ----------------------------------------------------- %
+% ---------------------- Forside ---------------------- %
+% ----------------------------------------------------- %
 \maketitle
 \begin{center}
 	H.C. Ørstedgymnasiet, Ballerup \\
@@ -54,16 +54,16 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 
 \thispagestyle{empty}
 \pagebreak
-% ------------------------- %
-% -- Indholdsfortegnelse -- %
-% ------------------------- %
+% --------------------------------------------- %
+% ------------ Indholdsfortegnelse ------------ %
+% --------------------------------------------- %
 \tableofcontents
 
 \thispagestyle{empty}
 \pagebreak
-% ---------------------- %
-% -- Start på opgaven -- %
-% ---------------------- %
+% -------------------------------------------------------------- %
+% ---------------------- Start på opgaven ---------------------- %
+% -------------------------------------------------------------- %
 \pagenumbering{arabic}
 \section{Indledning}
 \section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}
@@ -77,7 +77,21 @@ Permutationsgrupper \\
 \section{Anvendelse af gruppeteori på Loopover}
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
 som er arrangeret i rækkefølge fra 1-25. Puslespillet rykkes ved at flytte rækker eller 
-kolonner. Når et kvadrat rykker ud over kanten kommer det ind igen på den anden side af brættet.
+kolonner. Når et felt rykkes ud over kanten, kommer det ind igen på den anden side af brættet,
+som vist på (\ref{fig:loopover}).
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{Images/loopover.png}
+	\caption{Loopover kombinationspuslespillet}
+	\label{fig:loopover}
+\end{figure}
+For at beskrive Loopover-puslespillet med gruppeteori defineres gruppen $\grp L = \set{l,\ast}$, 
+hvor $l$ er mængden af lovlige operationer i Loopover og $\ast$ er en komposition
+
+
+For at kunne anvende gruppeteori på Loopover må det først bevises, at Loopover kan beskrives
+som en gruppe. Lad gruppen $\grp L = \set{l,*}$ være gruppen af lovlige operationer i Loopover.
+
 
 \section{Udarbejdning af løsningsalgoritme til xxx}
 \section{Implementering af den udarbejdede løsningsalgoritme på en digital model}
@@ -91,9 +105,9 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \section{Konklusion}
 
 \newpage
-% --------------------- %
-% -- Litteraturliste -- %
-% --------------------- %
+% ----------------------------------------- %
+% ------------ Litteraturliste ------------ %
+% ----------------------------------------- %
 \section{Litteraturliste}
 \bibliography{sop}
 

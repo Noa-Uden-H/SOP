@@ -34,8 +34,6 @@ layout_mode = 2
 [node name="GameBoard" parent="GridContainer" unique_id=1843260824 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
 board_size = 5
-color_fade_origin = &"BL"
-color_fade_strength = 1.0
 
 [node name="ControlsRight" type="VBoxContainer" parent="GridContainer" unique_id=548705736]
 layout_mode = 2
