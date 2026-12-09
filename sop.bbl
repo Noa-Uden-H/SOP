@@ -1,0 +1,20 @@
+\begin{thebibliography}{}
+\makeatletter
+\@tfor\dkbib@reserved@a:=0123456789\do{%
+  \expandafter\sfcode\expandafter`\dkbib@reserved@a=1007}
+\providecommand{\dkbib@addperiod}{\ifnum\spacefactor=1007.\fi}
+\providecommand{\dkbibedition}[2]{#1\dkbib@addperiod~udgave}
+\providecommand{\dkbibEdition}[2]{#1\dkbib@addperiod~udgave}
+\providecommand{\dkbibisbn}[1]{\unskip\@gobble}
+\providecommand{\dkbibissn}[1]{\unskip\@gobble}
+\providecommand{\dkbiburl}[1]{\unskip\@gobble}
+\providecommand{\dkbibannote}[2]{\unskip}
+\providecommand{\dkbibdash}{\hbox{-}\penalty\@m}
+\makeatother
+
+\bibitem[Milne, 2025]{milneGT}
+Milne, J.~S. (2025).
+\newblock Group theory (v4.01).
+\newblock Available at www.jmilne.org/math/.
+
+\end{thebibliography}
