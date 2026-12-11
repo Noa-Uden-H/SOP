@@ -12,6 +12,28 @@
 \providecommand{\dkbibdash}{\hbox{-}\penalty\@m}
 \makeatother
 
+\bibitem[Alderson, 2019]{alderson}
+Alderson, J. (2019).
+\newblock Loopover.
+\newblock https://github.com/JonathanAlderson/LoopOver.
+\newblock Lokaliseret 14. september 2026.
+
+\bibitem[brilliant.org, iå]{brilliant}
+brilliant.org (i.å.).
+\newblock Group theory.
+\newblock https://brilliant.org/wiki/group-theory-introduction/.
+\newblock Lokaliseret 14. september 2026.
+
+\bibitem[Huang, 2018]{key}
+Huang, C. (2018).
+\newblock Loopover v1.2.
+\newblock https://openprocessing.org/@carykh/580366.
+
+\bibitem[Joyner, 2002]{joyner}
+Joyner, D. (2002).
+\newblock \emph{Adventures in group theory}.
+\newblock Johns Hopkins University Press: Baltimore.
+
 \bibitem[Larsen, 1982]{larsen}
 Larsen, M.~E. (1982).
 \newblock \emph{Gruppeteori}.

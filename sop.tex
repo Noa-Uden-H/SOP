@@ -50,7 +50,7 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 	Antal sider: \pageref{LastPage}
 \end{center}
 
-%% Image
+%% Image %%
 
 \thispagestyle{empty}
 \pagebreak
@@ -62,10 +62,14 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 \thispagestyle{empty}
 \pagebreak
 % -------------------------------------------------------------- %
-% ---------------------- Start på opgaven ---------------------- %
+% --------------------                      -------------------- %
+% --------------------   Start på opgaven   -------------------- %
+% --------------------                      -------------------- %
 % -------------------------------------------------------------- %
 \pagenumbering{arabic}
+% ------------------------- Indledning ------------------------- %
 \section{Indledning}
+% ------------------------ Redegørelse  ------------------------ %
 \section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}
 En matematisk gruppe er et par bestående af en mængde $\grp G$ og en binær 
 komposition $\ast$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
@@ -112,7 +116,7 @@ lukkethed, altså
 Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som vil skrives kort 
 som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
 opfylder den associative lov, indeholder et neutralt og inverst element, og 
-som er lukket under $\ast$ \citep[s. 8-9]{larsen}, \citep[s. 7]{milne}.
+som er lukket under $\ast$ (\citep[s. 8-9]{larsen}, \citep[s. 7]{milne}).
 
 \begin{itemize}
 	\item Egenskaber for gruppe
@@ -121,7 +125,17 @@ som er lukket under $\ast$ \citep[s. 8-9]{larsen}, \citep[s. 7]{milne}.
 	\item Permutationsgrupper
 \end{itemize}
 
+\subsection{Grundlæggende egenskaber for en gruppe}
+Hvis den kommutative lov gælder for en gruppe $\grp G$ kaldes gruppen 
+"abelsk" (Efter den norske matematiker N. H. Abel \citep[s. 9]{larsen}):
+\begin{equation}
+	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
+	\label{eq:Abelsk}
+\end{equation}
+Dette er ikke en betingelse for, at et
+
 \subsection{Permutationsgrupper}
+% ------------------------- Anvendelse ------------------------- %
 \section{Anvendelse af gruppeteori på Loopover}
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
 som er arrangeret i rækkefølge fra 1-25. Puslespillet rykkes ved at flytte rækker eller 
@@ -141,18 +155,19 @@ hvor $l$ er mængden af lovlige operationer i Loopover og $\ast$ er sammensætni
 For at kunne anvende gruppeteori på Loopover må det først bevises, at Loopover kan beskrives
 som en gruppe. Lad gruppen $\grp L = \set{l,*}$ være gruppen af lovlige operationer i Loopover.
 
-
+% ------------------------ Udarbejdning ------------------------ %
 \section{Udarbejdning af løsningsalgoritme til xxx}
+% ----------------------- Implementering ----------------------- %
 \section{Implementering af den udarbejdede løsningsalgoritme på en digital model}
 Godot til visuel fremstilling \\
 Bevægelse af rækker sker som: ryk element i HBox -> opdater række i `board`. \\
 Bevægelse af kolonner sker som: kopier elementer fra rækker til én array -> ryk elementer i array -> indsæt ny array i HBoxes og `board` \\
 Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og én, som opdaterer UI (er det hurtigere?)
+% ------------------------- Vurdering  ------------------------- %
 \section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}
-
-%\section{opgave}
+% ------------------------- Konklusion ------------------------- %
 \section{Konklusion}
-
+\citep{alderson}, \citep{brilliant}, \citep{key}, \citep{joyner}
 \newpage
 % ----------------------------------------- %
 % ------------ Litteraturliste ------------ %
