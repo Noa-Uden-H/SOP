@@ -66,6 +66,7 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 % --------------------   Start på opgaven   -------------------- %
 % --------------------                      -------------------- %
 % -------------------------------------------------------------- %
+\clearpage
 \pagenumbering{arabic}
 % ------------------------- Indledning ------------------------- %
 \section{Indledning}
@@ -101,7 +102,7 @@ kan være en gruppe, skal de overholde tre betingelser:
 		\label{eq:InverstElement}
 	\end{equation}
 	For hvert element findes et \emph{inverst} element, som for $a$ betegnes $a^-$ 
-	efter notationen i Mogens Esrom Larsens "Gruppeteori" \citep{larsen}.
+	efter notationen i Mogens Esrom Larsens "Gruppeteori" \parencite{larsen}.
 \end{enumerate}
 Ligning \ref{eq:KompositionDefinition} medfører også betingelsen om 
 lukkethed, altså
@@ -116,7 +117,7 @@ lukkethed, altså
 Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som vil skrives kort 
 som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
 opfylder den associative lov, indeholder et neutralt og inverst element, og 
-som er lukket under $\ast$ (\citep[s. 8-9]{larsen}, \citep[s. 7]{milne}).
+som er lukket under $\ast$ (\parencite[s. 8-9]{larsen}, \parencite[s. 7]{milne}).
 
 \begin{itemize}
 	\item Egenskaber for gruppe
@@ -127,7 +128,7 @@ som er lukket under $\ast$ (\citep[s. 8-9]{larsen}, \citep[s. 7]{milne}).
 
 \subsection{Grundlæggende egenskaber for en gruppe}
 Hvis den kommutative lov gælder for en gruppe $\grp G$ kaldes gruppen 
-"abelsk" (Efter den norske matematiker N. H. Abel \citep[s. 9]{larsen}):
+"abelsk" (Efter den norske matematiker N. H. Abel \parencite[s. 9]{larsen}):
 \begin{equation}
 	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
 	\label{eq:Abelsk}
@@ -167,12 +168,12 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}
 % ------------------------- Konklusion ------------------------- %
 \section{Konklusion}
-\citep{alderson}, \citep{brilliant}, \citep{key}, \citep{joyner}
+\parencite{alderson}, \parencite{brilliant}, \parencite{key}, \parencite{joyner}
 \newpage
 % ----------------------------------------- %
 % ------------ Litteraturliste ------------ %
 % ----------------------------------------- %
 \section{Litteraturliste}
-\bibliography{sop}
+\printbibliography
 
 \end{document}

@@ -194,22 +194,24 @@
 %-------------------------------%
 %---- Bibliografi med LaTeX ----%
 %-------------------------------%
-\usepackage{natbib} % Pakke til bibliografi, en anden er BibTeX
-\usepackage[nottoc,notlof,notlot,numbib]{tocbibind} % Tilbøj bibliografi til TOC
-\bibliographystyle{dk-apali} % Bibliografi format
-\setlength{\bibsep}{0.3cm} % Længde mellem entries
-\setcitestyle{authoryear, open={(},close={)},aysep={,}} % Format
+\usepackage[style=authoryear]{biblatex} % Pakke til bibliografi, en anden er BibTeX
+\usepackage{csquotes}
+\addbibresource{sop.bib}
+%\usepackage[nottoc,notlof,notlot,numbib]{tocbibind} % Tilbøj bibliografi til TOC
+%\bibliographystyle{dk-apali} % Bibliografi format
+%\setlength{\bibsep}{0.3cm} % Længde mellem entries
+%\setcitestyle{authoryear, open={(},close={)},aysep={,}} % Format
 
-\newcommand{\bib}[1]{
-    \bibliography{#1}
-} % Kaldning af bibliografi i dokument
+% \newcommand{\bib}[1]{
+%     \bibliography{#1}
+% } % Kaldning af bibliografi i dokument
 
 % Kommando for at ændre titel på bibliografien
-\newcommand{\bibtitle}[1]{
-    \addto\captionsdanish{
-        \renewcommand{\bibname}{#1} % Change bibliography title
-    }
-}
+% \newcommand{\bibtitle}[1]{
+%     \addto\captionsdanish{
+%         \renewcommand{\bibname}{#1} % Change bibliography title
+%     }
+% }
 
 %-- Citering --%
 % Man laver et eksternt dokument til venstre og skriver den i \bibliography{fil}

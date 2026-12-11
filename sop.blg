@@ -1,50 +1,16 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
-Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: sop.aux
-The style file: dk-apali.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: sop.bib
-You've used 6 entries,
-            2425 wiz_defined-function locations,
-            624 strings with 5355 characters,
-and the built_in function-call counts, 1475 in all, are:
-= -- 124
-> -- 42
-< -- 6
-+ -- 14
-- -- 12
-* -- 94
-:= -- 225
-add.period$ -- 20
-call.type$ -- 6
-change.case$ -- 34
-chr.to.int$ -- 6
-cite$ -- 6
-duplicate$ -- 68
-empty$ -- 133
-format.name$ -- 18
-if$ -- 281
-int.to.chr$ -- 1
-int.to.str$ -- 0
-missing$ -- 4
-newline$ -- 47
-num.names$ -- 18
-pop$ -- 26
-preamble$ -- 1
-purify$ -- 36
-quote$ -- 0
-skip$ -- 81
-stack$ -- 0
-substring$ -- 36
-swap$ -- 2
-text.length$ -- 0
-text.prefix$ -- 0
-top$ -- 0
-type$ -- 32
-warning$ -- 0
-while$ -- 12
-width$ -- 0
-write$ -- 90
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'sop.blg'
+[153] biber-MSWIN64:342> INFO - === 
+[214] Biber.pm:421> INFO - Reading 'sop.bcf'
+[392] Biber.pm:1002> INFO - Found 6 citekeys in bib section 0
+[415] Biber.pm:4487> INFO - Processing section 0
+[429] Biber.pm:4680> INFO - Looking for bibtex file 'sop.bib' for section 0
+[541] bibtex.pm:1713> INFO - LaTeX decoding ...
+[555] bibtex.pm:1519> INFO - Found BibTeX data source 'sop.bib'
+[642] UCollate.pm:68> INFO - Overriding locale 'da-DK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[642] UCollate.pm:68> INFO - Overriding locale 'da-DK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[642] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'da-DK'
+[649] bbl.pm:676> INFO - Writing 'sop.bbl' with encoding 'UTF-8'
+[653] bbl.pm:779> INFO - Output to sop.bbl
+[654] Biber.pm:132> WARN - legacy year field 'i.å.' in entry 'brilliant' is not an integer - this will probably not sort properly.
+[654] Biber.pm:134> INFO - WARNINGS: 1

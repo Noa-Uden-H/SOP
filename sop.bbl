@@ -1,47 +1,193 @@
-\begin{thebibliography}{}
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
 \makeatletter
-\@tfor\dkbib@reserved@a:=0123456789\do{%
-  \expandafter\sfcode\expandafter`\dkbib@reserved@a=1007}
-\providecommand{\dkbib@addperiod}{\ifnum\spacefactor=1007.\fi}
-\providecommand{\dkbibedition}[2]{#1\dkbib@addperiod~udgave}
-\providecommand{\dkbibEdition}[2]{#1\dkbib@addperiod~udgave}
-\providecommand{\dkbibisbn}[1]{\unskip\@gobble}
-\providecommand{\dkbibissn}[1]{\unskip\@gobble}
-\providecommand{\dkbiburl}[1]{\unskip\@gobble}
-\providecommand{\dkbibannote}[2]{\unskip}
-\providecommand{\dkbibdash}{\hbox{-}\penalty\@m}
-\makeatother
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
 
-\bibitem[Alderson, 2019]{alderson}
-Alderson, J. (2019).
-\newblock Loopover.
-\newblock https://github.com/JonathanAlderson/LoopOver.
-\newblock Lokaliseret 14. september 2026.
 
-\bibitem[brilliant.org, iå]{brilliant}
-brilliant.org (i.å.).
-\newblock Group theory.
-\newblock https://brilliant.org/wiki/group-theory-introduction/.
-\newblock Lokaliseret 14. september 2026.
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{alderson}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=37754032a937780fe96b494b1172c58d}{%
+           family={Alderson},
+           familyi={A\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{37754032a937780fe96b494b1172c58d}
+      \strng{fullhash}{37754032a937780fe96b494b1172c58d}
+      \strng{fullhashraw}{37754032a937780fe96b494b1172c58d}
+      \strng{bibnamehash}{37754032a937780fe96b494b1172c58d}
+      \strng{authorbibnamehash}{37754032a937780fe96b494b1172c58d}
+      \strng{authornamehash}{37754032a937780fe96b494b1172c58d}
+      \strng{authorfullhash}{37754032a937780fe96b494b1172c58d}
+      \strng{authorfullhashraw}{37754032a937780fe96b494b1172c58d}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://github.com/JonathanAlderson/LoopOver}
+      \field{month}{10}
+      \field{note}{Lokaliseret 14. september 2026}
+      \field{title}{LoopOver}
+      \field{year}{2019}
+    \endentry
+    \entry{brilliant}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7cf0dd93132ce13d1c6e002fd167080c}{%
+           family={brilliant.org},
+           familyi={b\bibinitperiod}}}%
+      }
+      \strng{namehash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{fullhash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{fullhashraw}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{bibnamehash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{authorbibnamehash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{authornamehash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{authorfullhash}{7cf0dd93132ce13d1c6e002fd167080c}
+      \strng{authorfullhashraw}{7cf0dd93132ce13d1c6e002fd167080c}
+      \field{sortinit}{b}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://brilliant.org/wiki/group-theory-introduction/}
+      \field{note}{Lokaliseret 14. september 2026}
+      \field{title}{Group Theory}
+      \field{year}{i.å.}
+    \endentry
+    \entry{key}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0b0f8f768973bc77634883d921e47918}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Cary},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0b0f8f768973bc77634883d921e47918}
+      \strng{fullhash}{0b0f8f768973bc77634883d921e47918}
+      \strng{fullhashraw}{0b0f8f768973bc77634883d921e47918}
+      \strng{bibnamehash}{0b0f8f768973bc77634883d921e47918}
+      \strng{authorbibnamehash}{0b0f8f768973bc77634883d921e47918}
+      \strng{authornamehash}{0b0f8f768973bc77634883d921e47918}
+      \strng{authorfullhash}{0b0f8f768973bc77634883d921e47918}
+      \strng{authorfullhashraw}{0b0f8f768973bc77634883d921e47918}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://openprocessing.org/@carykh/580366}
+      \field{title}{Loopover v1.2}
+      \field{year}{2018}
+    \endentry
+    \entry{joyner}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=08964ade862b0be7aaa8c919b8073bd1}{%
+           family={Joyner},
+           familyi={J\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Johns Hopkins University Press: Baltimore}%
+      }
+      \strng{namehash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{fullhash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{fullhashraw}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{bibnamehash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{authorbibnamehash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{authornamehash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{authorfullhash}{08964ade862b0be7aaa8c919b8073bd1}
+      \strng{authorfullhashraw}{08964ade862b0be7aaa8c919b8073bd1}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Adventures in group theory}
+      \field{year}{2002}
+    \endentry
+    \entry{larsen}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cbd8bfbe5b0d139571436ca2af906ebc}{%
+           family={Larsen},
+           familyi={L\bibinitperiod},
+           given={Mogens\bibnamedelima Esrom},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Nyt Nordisk Forlag Arnold Busck - Københaven}%
+      }
+      \strng{namehash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{fullhash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{fullhashraw}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{bibnamehash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{authorbibnamehash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{authornamehash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{authorfullhash}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \strng{authorfullhashraw}{cbd8bfbe5b0d139571436ca2af906ebc}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Gruppeteori}
+      \field{year}{1982}
+    \endentry
+    \entry{milne}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=638058cd23e53094700e44c2a4f389f5}{%
+           family={Milne},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{fullhash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{fullhashraw}{638058cd23e53094700e44c2a4f389f5}
+      \strng{bibnamehash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{authorbibnamehash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{authornamehash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{authorfullhash}{638058cd23e53094700e44c2a4f389f5}
+      \strng{authorfullhashraw}{638058cd23e53094700e44c2a4f389f5}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Available at www.jmilne.org/math/}
+      \field{title}{Group Theory (v4.01)}
+      \field{year}{2025}
+      \field{pages}{139}
+      \range{pages}{1}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
 
-\bibitem[Huang, 2018]{key}
-Huang, C. (2018).
-\newblock Loopover v1.2.
-\newblock https://openprocessing.org/@carykh/580366.
-
-\bibitem[Joyner, 2002]{joyner}
-Joyner, D. (2002).
-\newblock \emph{Adventures in group theory}.
-\newblock Johns Hopkins University Press: Baltimore.
-
-\bibitem[Larsen, 1982]{larsen}
-Larsen, M.~E. (1982).
-\newblock \emph{Gruppeteori}.
-\newblock Nyt Nordisk Forlag Arnold Busck - Københaven.
-
-\bibitem[Milne, 2025]{milne}
-Milne, J.~S. (2025).
-\newblock Group theory (v4.01).
-\newblock Available at www.jmilne.org/math/.
-
-\end{thebibliography}
