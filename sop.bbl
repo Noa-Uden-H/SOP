@@ -12,7 +12,12 @@
 \providecommand{\dkbibdash}{\hbox{-}\penalty\@m}
 \makeatother
 
-\bibitem[Milne, 2025]{milneGT}
+\bibitem[Larsen, 1982]{larsen}
+Larsen, M.~E. (1982).
+\newblock \emph{Gruppeteori}.
+\newblock Nyt Nordisk Forlag Arnold Busck - Københaven.
+
+\bibitem[Milne, 2025]{milne}
 Milne, J.~S. (2025).
 \newblock Group theory (v4.01).
 \newblock Available at www.jmilne.org/math/.

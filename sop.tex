@@ -67,12 +67,60 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 \pagenumbering{arabic}
 \section{Indledning}
 \section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}
-Egenskaber for gruppe \\
-Sideklasser \\
-Homomorfi og isomorfi \\
-Permutationsgrupper \\
-\citep[a]{milneGT}
-\subsection{Egenskaber for en gruppe}
+En matematisk gruppe er et par bestående af en mængde $\grp G$ og en binær 
+komposition $\ast$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
+et tredje element, som også er i $\grp G$. Kompositionen defineres formelt 
+som
+\begin{equation}
+	\ast:(a,b)\in\grp G\times\grp G\to a\ast b\in\grp G
+	\label{eq:KompositionDefinition}
+\end{equation}
+Operationen $\ast$ defineres altså her som en operation, som fører to 
+elementer, $a$ og $b$, i krydsproduktet $\grp G\times\grp G$ over i 
+elementet $a\ast b$ i gruppen $\grp G$. For at en mængde og en komposition 
+kan være en gruppe, skal de overholde tre betingelser:
+\begin{enumerate}
+	\item Den associative lov
+	\begin{equation}
+		\forall\;a,b,c\in\grp G\!:(a\ast b)\ast c=a\ast(b\ast c)
+		\label{eq:AssociativLov}
+	\end{equation}
+	\item Neutralt element
+	\begin{equation}
+		\exists\;e\in\grp G\;\forall\;a\in\grp G\!:e\ast a=a\ast e=a
+		\label{eq:NeutraltElement}
+	\end{equation}
+	Der findes et \emph{neutralt} element, som betegnes $e$.
+	\item Inverst element
+	\begin{equation}
+		\forall\;a\in\grp G\;\exists\;a^-\in\grp G\!:a\ast a^-=a^-\ast a=e
+		\label{eq:InverstElement}
+	\end{equation}
+	For hvert element findes et \emph{inverst} element, som for $a$ betegnes $a^-$ 
+	efter notationen i Mogens Esrom Larsens "Gruppeteori" \citep{larsen}.
+\end{enumerate}
+Ligning \ref{eq:KompositionDefinition} medfører også betingelsen om 
+lukkethed, altså
+\begin{enumerate}
+	\setcounter{enumi}{3}
+	\item Lukkethed
+	\begin{equation}
+		\forall\;a,b\in\grp G\!:a\ast b\in\grp G
+		\label{eq:Lukkethed}
+	\end{equation}
+\end{enumerate}
+Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som vil skrives kort 
+som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
+opfylder den associative lov, indeholder et neutralt og inverst element, og 
+som er lukket under $\ast$ \citep[s. 8-9]{larsen}, \citep[s. 7]{milne}.
+
+\begin{itemize}
+	\item Egenskaber for gruppe
+	\item Sideklasser
+	\item Homomorfi og isomorfi
+	\item Permutationsgrupper
+\end{itemize}
+
 \subsection{Permutationsgrupper}
 \section{Anvendelse af gruppeteori på Loopover}
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
@@ -86,7 +134,8 @@ som vist på (\ref{fig:loopover}).
 	\label{fig:loopover}
 \end{figure}
 For at beskrive Loopover-puslespillet med gruppeteori defineres gruppen $\grp L = \set{l,\ast}$, 
-hvor $l$ er mængden af lovlige operationer i Loopover og $\ast$ er en komposition
+hvor $l$ er mængden af lovlige operationer i Loopover og $\ast$ er sammensætningen af disse
+ operationer. For at $\grp L$ er en gruppe må den opfylde de tre 
 
 
 For at kunne anvende gruppeteori på Loopover må det først bevises, at Loopover kan beskrives
