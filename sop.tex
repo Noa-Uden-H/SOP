@@ -104,8 +104,8 @@ kan være en gruppe, skal de overholde tre betingelser:
 	For hvert element findes et \emph{inverst} element, som for $a$ betegnes $a^-$ 
 	efter notationen i Mogens Esrom Larsens "Gruppeteori" \parencite{larsen}.
 \end{enumerate}
-Ligning \ref{eq:KompositionDefinition} medfører også betingelsen om 
-lukkethed, altså
+Ligning (\ref{eq:KompositionDefinition}) medfører også implicit 
+betingelsen om lukkethed, altså
 \begin{enumerate}
 	\setcounter{enumi}{3}
 	\item Lukkethed
@@ -114,28 +114,53 @@ lukkethed, altså
 		\label{eq:Lukkethed}
 	\end{equation}
 \end{enumerate}
-Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som vil skrives kort 
+Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som kan skrives kort 
 som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
 opfylder den associative lov, indeholder et neutralt og inverst element, og 
-som er lukket under $\ast$ (\parencite[s. 8-9]{larsen}, \parencite[s. 7]{milne}).
-
-\begin{itemize}
-	\item Egenskaber for gruppe
-	\item Sideklasser
-	\item Homomorfi og isomorfi
-	\item Permutationsgrupper
-\end{itemize}
+som er lukket under $\ast$ \parencites[s. 8-9]{larsen}[s. 7]{milne}.
 
 \subsection{Grundlæggende egenskaber for en gruppe}
-Hvis den kommutative lov gælder for en gruppe $\grp G$ kaldes gruppen 
-"abelsk" (Efter den norske matematiker N. H. Abel \parencite[s. 9]{larsen}):
+En gruppe behøver ikke at overholde den kommutative lov, men hvis loven 
+gælder for en gruppe $\grp G$ kaldes gruppen "abelsk" (Efter den norske 
+matematiker N. H. Abel \parencite[s. 9]{larsen}):
 \begin{equation}
 	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
 	\label{eq:Abelsk}
 \end{equation}
-Dette er ikke en betingelse for, at et
+Antallet af elementer i en gruppe, $\grp G$, kaldes gruppens orden og 
+betegnes $|\grp G|$. Hvis en gruppes orden er endelig kan gruppen kaldes 
+\emph{endelig}.
 
-\subsection{Permutationsgrupper}
+\begin{itemize}
+	\item Abelsk/ikke abelsk
+	\item Orden (gruppe/elementer)
+\end{itemize}
+
+\subsection{Permutationer og undergrupper}
+\begin{itemize}
+	\item Definition af permutationer på $n$ elementer
+	\item Cyklisk notation
+	\item Transpositioner
+	\item Paritet og fortegn
+	\item Undergruppe
+	\item Frembringere
+	\begin{enumerate}
+		\item Krav: u) og eu) ($\forall a,b\in\grp P:a\ast b^-\in\grp P,\forall a,b\in\grp P:a\ast b\in\grp P$)
+	\end{enumerate}
+	\item Kommutatorer og konjugering
+\end{itemize}
+
+\subsection{Sideklasser, normale undergrupper og kvotientgrupper}
+Kort, bygget på intuition
+\begin{enumerate}
+	\item Sideklasser -> ikke abelsk = højre/venstre
+	\item Normale undergrupper
+	\item Kvotientgrupper
+\end{enumerate}
+
+\subsection{Homomorfier og isomorfier}
+Homomorfier og isomorfier
+
 % ------------------------- Anvendelse ------------------------- %
 \section{Anvendelse af gruppeteori på Loopover}
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
