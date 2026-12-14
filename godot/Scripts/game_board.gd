@@ -68,10 +68,9 @@ func _calculate_color(x: int, y: int) -> Color:
 	var green = _x_offset + ((x + _x_offset) * _x_step)
 	var blue = _y_offset + ((y + _y_offset) * _y_step)
 	return Color(1, green, blue)
-	
 
+## Input array should be: [horisontal: bool, index: int, amount: int]
 func Move(move_array: Array = [false, 0, 0]) -> void:
-	
 	var horisontal: bool = move_array[0]
 	var index: int = move_array[1]
 	var amount: int = move_array[2]

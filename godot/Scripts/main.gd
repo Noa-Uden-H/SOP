@@ -20,11 +20,5 @@ func _ready() -> void:
 				slot.add_child(button)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func control_press(index: int, horisontal: bool, direction: int) -> void:
 	%GameBoard.Move([horisontal, index, direction])
-	%GameBoard.update_board()
