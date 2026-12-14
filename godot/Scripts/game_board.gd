@@ -66,39 +66,39 @@ func _calculate_color(x: int, y: int) -> Color:
 	var green = _x_offset + ((x + _x_offset) * _x_step)
 	var blue = _y_offset + ((y + _y_offset) * _y_step)
 	return Color(1, green, blue)
-
-
-func move_row(row_index: int, direction: int) -> void:
-	var row: HBoxContainer = column.get_child(row_index)
-	var tiles_in_row: Array[Node] = row.get_children()
 	
-	var tile_index = 0 if direction == -1 else -1
-	direction = -1 if direction == -1 else 0
-	#Either move last child to the front or the first child to the back, effectively shifting the row
-	row.move_child(tiles_in_row[tile_index],direction)
-	
-	board[row_index] = row.get_children() # Set row in board to reflect updated board
 
-func move_col(col_index: int, direction: int) -> void:
-	var tiles: Array[Tile]
-	for row: HBoxContainer in column.get_children():
-		var tile = row.get_child(col_index)
-		tiles.append(tile)
-		row.remove_child(tile)
+func Move(horisontal: bool, index: int, amount: int) -> void:
+	if index >= board_size:
+		return
 	
-	var moved_tiles: Array[Tile]
-	if direction == 1:
-		moved_tiles = tiles.slice(0,-1)
-		moved_tiles.push_front(tiles[-1])
-	elif direction == -1:
-		moved_tiles = tiles.slice(1)
-		moved_tiles.push_back(tiles[0])
+	if horisontal:
+		var temp_row = _cycle_arr(board[index], amount)
+		board[index] = temp_row
 	else:
-		moved_tiles = tiles
+		var temp_col: Array = []
+		for row in board:
+			temp_col.append(row[index])
+			row.remove_at(index)
+		temp_col = _cycle_arr(temp_col, amount)
+		for i in range(board_size):
+			board[i].insert(index,temp_col[i])
+	update_board()
+
+
+func _cycle_arr(arr: Array, amount: int) -> Array:
+	var new_arr: Array = []
+	for i in range(len(arr)):
+		new_arr.append(arr[(i-amount)%board_size])
+	return new_arr
+
+
+func update_board() -> void:
+	var UI_rows = $GameBoardColumn.get_children()
+	for row: HBoxContainer in UI_rows:
+		for node: Tile in row.get_children():
+			row.remove_child(node)
 	
-	var rows: Array[Node] = column.get_children()
-	for i in board_size:
-		var tile = moved_tiles[i]
-		rows[i].add_child(tile)
-		rows[i].move_child(tile, col_index)
-		board[i][col_index] = tile
+	for row_index in range(board_size):
+		for i in board[row_index]:
+			UI_rows[row_index].add_child(i)
