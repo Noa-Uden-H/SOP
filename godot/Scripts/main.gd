@@ -1,6 +1,11 @@
 extends MarginContainer
 
 func _ready() -> void:
+	var solver_scene: PackedScene = load("res://Scenes/solver.tscn")
+	var solver: Node = solver_scene.instantiate()
+	solver.Initialize(%GameBoard)
+	$HBoxContainer.add_child(solver)
+	
 	for slot: Control in %GameGrid.get_children():
 		if "Controls" in slot.name:
 			for i in range(%GameBoard.board_size):

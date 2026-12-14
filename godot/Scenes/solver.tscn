@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://5ylhou54yxv4"]
 
+[ext_resource type="Script" uid="uid://cmvta4goaw62i" path="res://Scripts/solver.gd" id="1_mb2lb"]
+
 [node name="Solver" type="MarginContainer" unique_id=1635151877]
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +13,7 @@ theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
+script = ExtResource("1_mb2lb")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1048278140]
 layout_mode = 2

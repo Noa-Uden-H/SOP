@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c6mc0knttlsmw" path="res://Scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dci8fgy4p1wt" path="res://Scenes/gameboard.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://5ylhou54yxv4" path="res://Scenes/solver.tscn" id="3_8gbba"]
 
 [node name="Main" type="MarginContainer" unique_id=353104081]
 anchors_preset = 15
@@ -55,7 +54,4 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Filler4" type="Control" parent="HBoxContainer/GameGridMargin/GameGrid" unique_id=1860774635]
-layout_mode = 2
-
-[node name="Solver" parent="HBoxContainer" unique_id=1635151877 instance=ExtResource("3_8gbba")]
 layout_mode = 2
