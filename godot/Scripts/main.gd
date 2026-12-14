@@ -1,10 +1,9 @@
-extends Control
-
+extends MarginContainer
 
 func _ready() -> void:
-	for slot: Control in $GridContainer.get_children():
+	for slot: Control in %GameGrid.get_children():
 		if "Controls" in slot.name:
-			for i in range($GridContainer/GameBoard.board_size):
+			for i in range(%GameBoard.board_size):
 				var button = Button.new()
 				
 				var horisontal = true if slot is VBoxContainer else false
@@ -22,4 +21,4 @@ func _process(delta: float) -> void:
 
 
 func control_press(index: int, horisontal: bool, direction: int) -> void:
-	$GridContainer/GameBoard.Move(horisontal, index, direction)
+	%GameBoard.Move(horisontal, index, direction)
