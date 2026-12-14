@@ -28,7 +28,7 @@ func _Solve() -> void:
 				_last_row()
 				return
 			
-			_insert_tile(i)
+			await _insert_tile(i)
 			if i % board.board_size == 0:
 				lowest_solved_rows += 1
 
@@ -48,25 +48,25 @@ func _insert_tile(number: int) -> void:
 	if _check_current_tile_solved():
 		return
 	
-	_setup_tile()
+	await _setup_tile()
 	
 	var distance_x: int = current_target_x - current_tile_x
 	var distance_y: int = current_target_y - current_tile_y
 	# Indsæt med kommutator
-	board.Move([false, current_target_x, -distance_y])
-	board.Move([true, current_tile_y, distance_x])
-	board.Move([false, current_target_x, distance_y])
-	board.Move(undo_setup_move)
+	await board.Move([false, current_target_x, -distance_y])
+	await board.Move([true, current_tile_y, distance_x])
+	await board.Move([false, current_target_x, distance_y])
+	await board.Move(undo_setup_move)
 	undo_setup_move = neutral_move
 	
 func _setup_tile() -> void:
 	if current_tile_y <= lowest_solved_rows + 1:
 		var distance_down: int = lowest_solved_rows + 2 - current_tile_y # Tile gets moved to the row below the current working row
-		board.Move([false, current_tile_x, distance_down])
+		await board.Move([false, current_tile_x, distance_down])
 		current_tile_y += distance_down
 		undo_setup_move = [false, current_tile_x, -distance_down]
 	if current_tile_x == current_target_x:
-		board.Move([true, current_tile_y, 1])
+		await board.Move([true, current_tile_y, 1])
 		current_tile_x = (current_tile_x + 1) % board.board_size
 
 func _find_tile(number: int, search_board: Array[Array]) -> Array[int]: ## Returns [y,x] coordinates for tile with tile.number == number in search_board

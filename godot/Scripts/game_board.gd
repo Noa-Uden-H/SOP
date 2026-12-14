@@ -89,7 +89,7 @@ func Move(move_array: Array = [false, 0, 0]) -> void:
 		for i in range(board_size):
 			board[i].insert(index,temp_col[i])
 	update_board()
-	#await get_tree().process_frame
+	await get_tree().process_frame
 
 
 func _cycle_arr(arr: Array, amount: int) -> Array:
