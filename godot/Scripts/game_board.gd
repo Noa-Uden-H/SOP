@@ -70,7 +70,11 @@ func _calculate_color(x: int, y: int) -> Color:
 	return Color(1, green, blue)
 	
 
-func Move(horisontal: bool, index: int, amount: int) -> void:
+func Move(move_array: Array = [false, 0, 0]) -> void:
+	
+	var horisontal: bool = move_array[0]
+	var index: int = move_array[1]
+	var amount: int = move_array[2]
 	if index >= board_size:
 		return
 	
