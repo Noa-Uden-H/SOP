@@ -35,3 +35,5 @@ vertical_alignment = 1
 [node name="SolveFromMoves" type="Button" parent="VBoxContainer" unique_id=1380941904]
 layout_mode = 2
 text = "Solve from moves"
+
+[connection signal="pressed" from="VBoxContainer/Solve" to="." method="_Solve"]

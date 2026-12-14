@@ -17,25 +17,21 @@ var undo_setup_move: Array = neutral_move
 func Initialize(gameboard: Node) -> void:
 	board = gameboard
 	solution = gameboard.solved_state
-	await $VBoxContainer/SolveFromMoves.pressed
-	Test_Solve()
 
-func Solve() -> void:
-	pass
+func _Solve() -> void:
+	if board.board != solution:
+		for i in range(1,board.board_size**2):
+			var next_target = _find_tile(i, solution)
+			current_target_y = next_target[0]
+			current_target_x = next_target[1]
+			if i == board.board_size**2-board.board_size:
+				_last_row()
+				return
+			
+			_insert_tile(i)
+			if i % board.board_size == 0:
+				lowest_solved_rows += 1
 
-func Test_Solve() -> void:
-	for i in range(1,board.board_size**2):
-		var next_target = _find_tile(i, solution)
-		current_target_y = next_target[0]
-		current_target_x = next_target[1]
-		if current_target_y == 4:
-			return
-		
-		_insert_tile(i)
-		if i % 5 == 0:
-			lowest_solved_rows += 1
-		await get_tree().process_frame
-	
 func Generate_Moves() -> void:
 	pass
 
@@ -49,7 +45,7 @@ func _insert_tile(number: int) -> void:
 	current_tile_y = current_tile_pos[0]
 	current_tile_x = current_tile_pos[1]
 	
-	if board.board[current_target_y][current_target_x] == solution[current_target_y][current_target_x]:
+	if _check_current_tile_solved():
 		return
 	
 	_setup_tile()
@@ -71,7 +67,7 @@ func _setup_tile() -> void:
 		undo_setup_move = [false, current_tile_x, -distance_down]
 	if current_tile_x == current_target_x:
 		board.Move([true, current_tile_y, 1])
-		current_tile_x += 1 % board.board_size
+		current_tile_x = (current_tile_x + 1) % board.board_size
 
 func _find_tile(number: int, search_board: Array[Array]) -> Array[int]: ## Returns [y,x] coordinates for tile with tile.number == number in search_board
 	for i in range(board.board_size):
@@ -84,6 +80,10 @@ func _find_tile(number: int, search_board: Array[Array]) -> Array[int]: ## Retur
 func _check_tile_number(tile: Tile, number: int) -> bool:
 	return tile != null and tile.tile_number == number
 
+func _check_current_tile_solved() -> bool:
+	return true if board.board[current_target_y][current_target_x] == solution[current_target_y][current_target_x] else false
 
 func _last_row() -> void:
-	pass
+	current_target_y = 0
+	current_target_x = 0
+	lowest_solved_rows = -1
