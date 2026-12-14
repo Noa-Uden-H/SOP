@@ -42,7 +42,7 @@ layout_mode = 2
 [node name="GameBoard" parent="HBoxContainer/GameGridMargin/GameGrid" unique_id=1843260824 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
 layout_mode = 2
-board_size = 5
+board_size = 7
 
 [node name="ControlsRight" type="VBoxContainer" parent="HBoxContainer/GameGridMargin/GameGrid" unique_id=548705736]
 layout_mode = 2

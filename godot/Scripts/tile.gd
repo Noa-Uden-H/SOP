@@ -21,3 +21,6 @@ func create(number: int, color: Color) -> void:
 
 func _get(property: StringName) -> Variant:
 	return property
+
+func _to_string() -> String:
+	return str(tile_number)

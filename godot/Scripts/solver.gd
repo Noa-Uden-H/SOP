@@ -11,6 +11,12 @@ var current_tile_x: int = -1
 var current_target_y: int = 0
 var current_target_x: int = 0
 
+# For last row
+var first_tile_y: int = 0
+var first_tile_x: int = 0
+var solved_last_row: int = 0
+var buffer: int = 0
+
 var neutral_move: Array = [false, 0, 0]
 var undo_setup_move: Array = neutral_move
 
@@ -19,18 +25,19 @@ func Initialize(gameboard: Node) -> void:
 	solution = gameboard.solved_state
 
 func _Solve() -> void:
-	if board.board != solution:
-		for i in range(1,board.board_size**2):
-			var next_target = _find_tile(i, solution)
-			current_target_y = next_target[0]
-			current_target_x = next_target[1]
-			if i == board.board_size**2-board.board_size:
-				_last_row()
-				return
-			
-			await _insert_tile(i)
-			if i % board.board_size == 0:
-				lowest_solved_rows += 1
+	if board.board == solution:
+		return
+	for i in range(1,board.board_size**2):
+		var next_target = _find_tile(i, solution)
+		current_target_y = next_target[0]
+		current_target_x = next_target[1]
+		if i == board.board_size**2-board.board_size:
+			await _last_row(i+1)
+			return
+		
+		await _insert_tile(i)
+		if i % board.board_size == 0:
+			lowest_solved_rows += 1
 
 func Generate_Moves() -> void:
 	pass
@@ -83,7 +90,49 @@ func _check_tile_number(tile: Tile, number: int) -> bool:
 func _check_current_tile_solved() -> bool:
 	return true if board.board[current_target_y][current_target_x] == solution[current_target_y][current_target_x] else false
 
-func _last_row() -> void:
+func _last_row(first_tile_number: int) -> void:
+	buffer = _update_buffer()
+	first_tile_y = board.board_size-1
+	if buffer != first_tile_number:
+		first_tile_x = _find_tile(first_tile_number, board.board)[1]
+		await _move_bottom_row(-first_tile_x)
+	
+	for i in range(first_tile_number, board.board_size**2):
+		if (i==first_tile_number) or (i == int(str(board.board[first_tile_y][(i%board.board_size)-1]))):
+			solved_last_row += 1
+			continue
+		await _last_row_insert(i)
+		buffer = _update_buffer()
+		solved_last_row += 1
+	
 	current_target_y = 0
 	current_target_x = 0
 	lowest_solved_rows = -1
+	solved_last_row = 0
+
+func _last_row_insert(number: int) -> void:
+	var tile_index: int = _find_tile(number, board.board)[1]
+	if buffer != number:
+		await board.Move([false, board.board_size-1, 1])
+		await _move_bottom_row(board.board_size-tile_index-1)
+		await board.Move([false, board.board_size-1, -1])
+		await _move_bottom_row(tile_index-board.board_size+1)
+	if tile_index == board.board_size-1:
+		await _move_bottom_row(1)
+		await board.Move([false, board.board_size-1, 1])
+		await _move_bottom_row(-1)
+		await board.Move([false, board.board_size-1, -1])
+	await _move_bottom_row(board.board_size-(solved_last_row+1))
+	await board.Move([false, board.board_size-1, 1])
+	await _move_bottom_row((solved_last_row+1)-board.board_size)
+	await board.Move([false, board.board_size-1, -1])
+
+func _update_buffer() -> int:
+	return int(str(_get_buffer()))
+
+func _move_bottom_row(amount: int) -> void:
+	await board.Move([true, first_tile_y, amount])
+	first_tile_x = (first_tile_x + amount) % board.board_size
+
+func _get_buffer() -> Tile:
+	return board.board[board.board_size-2][board.board_size-1]
