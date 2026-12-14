@@ -117,12 +117,12 @@ betingelsen om lukkethed, altså
 Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som kan skrives kort 
 som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
 opfylder den associative lov, indeholder et neutralt og inverst element, og 
-som er lukket under $\ast$ \parencites[s. 8-9]{larsen}[s. 7]{milne}.
+som er lukket under $\ast$ \parencites[8-9]{larsen}[7]{milne}.
 
 \subsection{Grundlæggende egenskaber for en gruppe}
 En gruppe behøver ikke at overholde den kommutative lov, men hvis loven 
 gælder for en gruppe $\grp G$ kaldes gruppen "abelsk" (Efter den norske 
-matematiker N. H. Abel \parencite[s. 9]{larsen}):
+matematiker N. H. Abel \parencite[9]{larsen}):
 \begin{equation}
 	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
 	\label{eq:Abelsk}
@@ -137,16 +137,104 @@ betegnes $|\grp G|$. Hvis en gruppes orden er endelig kan gruppen kaldes
 \end{itemize}
 
 \subsection{Permutationer og undergrupper}
+En \emph{permutation} er en ændring i rækkefølgen af en række elementer, 
+eksempelvis når man blander et sæt spillekort eller. Permutationen, som 
+flytter elementet på pladsen $i$ til plads $p(i)$, betegnes:
+\begin{equation}
+	\begin{pmatrix}
+		1	 &	2	 &	\dots	&	n\\
+		p(1) &	p(2) &	\dots	&	p(n)
+	\end{pmatrix}
+	\label{eq:Permutation}
+\end{equation}
+Permutationer har et neutralt element
+\begin{equation}
+	e=
+	\begin{pmatrix}
+		1	&	2	&	3	&	\dots	&	n\\
+		1	&	2	&	3	&	\dots	&	n
+	\end{pmatrix}
+	\label{eq:PermNeutral}
+\end{equation}
+Da permutationer sammensættes ved at angivne omflytninger udføres i række
+følge, har en permutation også et inverst element:
+\begin{equation}
+	\begin{pmatrix}
+		1	&	2	&	3	&	4	&	5\\
+		2	&	3	&	4	&	5	&	1
+	\end{pmatrix}^-=
+	\begin{pmatrix}
+		1	&	2	&	3	&	4	&	5\\
+		5	&	1	&	2	&	3	&	4
+	\end{pmatrix}
+	\label{eq:PermInv}
+\end{equation}
+Der er $n!$ forskellige permutationer af $n$ elementer, og disse danner en 
+gruppe, som vi kan se overholder \ref{eq:Lukkethed}, da en permutation 
+af mængden $\set{1,2,\dots,n}$ er en bijektiv afbildning af mængden på sig 
+selv, så alle permutationer vil frembringe et element i gruppen. Derudover 
+ses det åbenlyst, at \ref{eq:AssociativLov},\ref{eq:InverstElement} og\ref{eq:InverstElement} 
+er overholdt \parencites[29]{larsen}[29-30]{joyner}.
+
+\subsubsection{Cykler og transpositioner}
+En permutation kan inddeles i cykler af disjunkte mængder, der kan skrives 
+generelt som 
+\begin{equation}
+	\begin{pmatrix}
+		i	 &	p(i)	&	p^2(i)	&	\dots	&	p^{m-1}(i) \\
+		p(i) &	p^2(i)	&	p^3(i)	&	\dots	&	i
+	\end{pmatrix}=
+	\left(i\;p(i)\;p^2(i)\;\dots\;p^{m-1}(i)\right)
+	\label{eq:CyklerKort}
+\end{equation}
+Disjunkte cykler kan kommutere, da de ikke påvirker hinanden, og da en 
+cykels orden som gruppeelement er lig dens længde, bliver en permutations 
+orden det mindste fælles multiplum mellem dens disjunkte cykler. Eksempel
+vis vil permutationen $(1\;3\;2\;5\;4)=(1\;3\;2)(5\;4)$ have en orden på 6, 
+altså operationen skal gentages 6 gange for, at mængden vender tilbage til 
+starttilstanden.
+
+En cykel af længde $n$ kaldes en $n$-cykel \parencite[30]{joyner}. En 2-
+cykel, altså en ombytning af to elementer, kaldes også en \emph{transposition}. 
+En cykel kan deles op i transpositioner, da 
+$(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)$.
+
+\subsubsection{Paritet og fortegn}
+
+\subsubsection{Undergrupper}
+\subsubsection{Frembringere}
+\subsubsection{Kommutatorer og konjugering}
+
+\bigskip
+omflytning af elementer på en række pladser 
+til nye pladser. Det ses nemmest ved et eksempel:
+\begin{equation*}
+	\begin{pmatrix}
+		1	&	2	&	3	&	4	&	5\\
+		1	&	2	&	3	&	4	&	5
+	\end{pmatrix}
+	\begin{pmatrix}
+		1	&	2	&	3	&	4	&	5\\
+		2	&	4	&	1	&	5	&	3
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		1	&	2	&	3	&	4	&	5\\
+		3	&	1	&	5	&	2	&	4
+	\end{pmatrix}
+\end{equation*}
+
+Generelt set kan det skrives som
 \begin{itemize}
 	\item Definition af permutationer på $n$ elementer
 	\item Cyklisk notation
 	\item Transpositioner
 	\item Paritet og fortegn
 	\item Undergruppe
-	\item Frembringere
 	\begin{enumerate}
 		\item Krav: u) og eu) ($\forall a,b\in\grp P:a\ast b^-\in\grp P,\forall a,b\in\grp P:a\ast b\in\grp P$)
 	\end{enumerate}
+	\item Frembringere
 	\item Kommutatorer og konjugering
 \end{itemize}
 

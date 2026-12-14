@@ -2378,10 +2378,13 @@
     <bcf:citekey order="2" intorder="1">larsen</bcf:citekey>
     <bcf:citekey order="3" intorder="1">milne</bcf:citekey>
     <bcf:citekey order="4" intorder="1">larsen</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">alderson</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">brilliant</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">key</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">joyner</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">larsen</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">joyner</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">joyner</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">alderson</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">brilliant</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">key</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">joyner</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">
