@@ -27,3 +27,4 @@ func _process(delta: float) -> void:
 
 func control_press(index: int, horisontal: bool, direction: int) -> void:
 	%GameBoard.Move(horisontal, index, direction)
+	%GameBoard.update_board()

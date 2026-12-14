@@ -1,4 +1,6 @@
 extends MarginContainer
+class_name GameBoard
+
 @export var board_size: int
 var board: Array[Array] = []
 var solved_state: Array[Array]
@@ -74,7 +76,7 @@ func Move(horisontal: bool, index: int, amount: int) -> void:
 	
 	if horisontal:
 		var temp_row = _cycle_arr(board[index], amount)
-		board[index] = temp_row
+		board[index] = temp_row.duplicate_deep()
 	else:
 		var temp_col: Array = []
 		for row in board:
