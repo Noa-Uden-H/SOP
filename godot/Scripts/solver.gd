@@ -21,9 +21,17 @@ func Solve() -> void:
 	pass
 
 func Test_Solve() -> void:
-	for i in range(1, board.board_size+1):
+	#for i in range(1, board.board_size+1):
+	#	_insert_tile(i)
+	#	current_target_x += 1
+	for i in range(1,board.board_size**2):
+		var next_target = _find_tile(i, solution)
+		current_target_y = next_target[0]
+		current_target_x = next_target[1]
+		
 		_insert_tile(i)
-		current_target_x += 1
+		if current_target_y == 4:
+			return
 	
 func Generate_Moves() -> void:
 	pass
@@ -32,14 +40,13 @@ func Execute_Moves() -> void:
 	pass
 	
 func _insert_tile(number: int) -> void:
-	var current_tile_pos = _find_tile(number)
+	var current_tile_pos = _find_tile(number, board.board)
 	if current_tile_pos == []:
 		return
 	current_tile_y = current_tile_pos[0]
 	current_tile_x = current_tile_pos[1]
 	
 	if board.board[current_target_y][current_target_x] == solution[current_target_y][current_target_x]:
-		print(str(number) + " is already solved")
 		return
 	
 	_setup_tile()
@@ -50,7 +57,6 @@ func _insert_tile(number: int) -> void:
 	board.Move(false, current_target_x, -distance_y)
 	board.Move(true, current_tile_y, distance_x)
 	board.Move(false, current_target_x, distance_y)
-	board.Move(true, current_tile_y, -distance_x)
 	
 func _setup_tile() -> void:
 	if current_tile_y <= lowest_solved_rows:
@@ -61,10 +67,10 @@ func _setup_tile() -> void:
 		board.Move(true, current_tile_y, 1)
 		current_tile_x += 1
 
-func _find_tile(number: int) -> Array[int]:
+func _find_tile(number: int, search_board: Array[Array]) -> Array[int]: ## Returns [y,x] coordinates for tile with tile.number == number in search_board
 	for i in range(board.board_size):
 		if i > lowest_solved_rows:
-			var index: int = board.board[i].find_custom(_check_tile_number.bind(number))
+			var index: int = search_board[i].find_custom(_check_tile_number.bind(number))
 			if index != -1:
 				return [i,index]
 	return []
