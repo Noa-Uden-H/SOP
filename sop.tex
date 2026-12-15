@@ -69,9 +69,9 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 \clearpage
 \pagenumbering{arabic}
 % ------------------------- Indledning ------------------------- %
-\section{Indledning}
+\section{Indledning}\label{indledning}
 % ------------------------ Redegørelse  ------------------------ %
-\section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}
+\section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}\label{1}
 En matematisk gruppe er et par bestående af en mængde $\grp G$ og en binær 
 komposition $\ast$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
 et tredje element, som også er i $\grp G$. Kompositionen defineres formelt 
@@ -283,15 +283,16 @@ Kort, bygget på intuition
 Homomorfier og isomorfier
 
 % ------------------------- Anvendelse ------------------------- %
-\section{Anvendelse af gruppeteori på Loopover}
+\section{Anvendelse af gruppeteori på Loopover}\label{2}
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
 som er arrangeret i rækkefølge fra 1-25. Puslespillet rykkes ved at flytte rækker eller 
 kolonner. Når et felt rykkes ud over kanten, kommer det ind igen på den anden side af brættet,
-som vist på (\ref{fig:loopover}).
+som vist på Figur \ref{fig:loopover}.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/loopover.png}
-	\caption{Loopover kombinationspuslespillet (genereret af \ref{scener}-\ref{tile.gd})}
+	\caption{Loopover kombinationspuslespillet (genereret i afsnit \ref{4},
+	kode i Bilag \ref{scener} og \ref{kode})}
 	\label{fig:loopover}
 \end{figure}
 For at beskrive Loopover-puslespillet med gruppeteori defineres gruppen $\grp L = \set{l,\ast}$, 
@@ -303,17 +304,17 @@ For at kunne anvende gruppeteori på Loopover må det først bevises, at Loopove
 som en gruppe. Lad gruppen $\grp L = \set{l,*}$ være gruppen af lovlige operationer i Loopover.
 
 % ------------------------ Udarbejdning ------------------------ %
-\section{Udarbejdning af løsningsalgoritme til xxx}
+\section{Udarbejdning af løsningsalgoritme til Loopover}\label{3}
 % ----------------------- Implementering ----------------------- %
-\section{Implementering af den udarbejdede løsningsalgoritme på en digital model}
+\section{Implementering af den udarbejdede løsningsalgoritme på en digital model}\label{4}
 Godot til visuel fremstilling \\
 Bevægelse af rækker sker som: ryk element i HBox -> opdater række i `board`. \\
 Bevægelse af kolonner sker som: kopier elementer fra rækker til én array -> ryk elementer i array -> indsæt ny array i HBoxes og `board` \\
 Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og én, som opdaterer UI (er det hurtigere?)
 % ------------------------- Vurdering  ------------------------- %
-\section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}
+\section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}\label{5}
 % ------------------------- Konklusion ------------------------- %
-\section{Konklusion}
+\section{Konklusion}\label{konklusion}
 \parencite{alderson}, \parencite{brilliant}, \parencite{key}, \parencite{joyner}
 \newpage
 % ----------------------------------------- %
