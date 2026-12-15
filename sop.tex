@@ -227,8 +227,14 @@ Derfor er det nok at en endelig delmængde $\grp P$ i $\grp G$ overholder
 	\forall\;a,b\in\grp P\!:a\ast b\in\grp P
 	\label{eq:EndeligUndergruppe}
 \end{equation}
+\parencite[11+12]{larsen}
 
 \subsubsection{Frembringere}
+Larsen skriver i "Gruppeteori": \emph{"For et fast valgt $a$ i en gruppe 
+$\grp G$ udgør mængden $\grp A=\set{a^n|n\in\mathbb Z}$ en undergruppe, 
+som tillige er abelsk."} \parencite[13]{larsen}. Kort sagt betyder det, at
+mængden som dannes ved at tage , er en undergruppe i $\grp G$. Denne 
+undergruppe kaldes den af $a$ \emph{frembragte} undergruppe i $\grp G$.
 
 \subsubsection{Kommutatorer og konjugering}
 
@@ -285,7 +291,7 @@ som vist på (\ref{fig:loopover}).
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/loopover.png}
-	\caption{Loopover kombinationspuslespillet}
+	\caption{Loopover kombinationspuslespillet (genereret af \ref{scener}-\ref{tile.gd})}
 	\label{fig:loopover}
 \end{figure}
 For at beskrive Loopover-puslespillet med gruppeteori defineres gruppen $\grp L = \set{l,\ast}$, 
@@ -315,5 +321,21 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 % ----------------------------------------- %
 \section{Litteraturliste}
 \printbibliography
+
+% -------------------------------------------------------------- %
+% --------------------------- Bilag  --------------------------- %
+% -------------------------------------------------------------- %
+\section{Bilag}
+\subsection{Godot scener}\label{scener}
+\subsubsection{main.tscn}\label{main.tscn}
+\subsubsection{gameboard.tscn}\label{gameboard.tscn}
+\subsubsection{solver.tscn}\label{solver.tscn}
+\subsection{Godot kode}\label{kode}
+\subsubsection{main.gd}\label{main.gd}
+\subsubsection{gameboard.gd}\label{gameboard.gd}
+\subsubsection{solver.gd}\label{solver.gd}
+\subsubsection{tile.gd}\label{tile.gd}
+
+
 
 \end{document}
