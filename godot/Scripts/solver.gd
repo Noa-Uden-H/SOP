@@ -24,6 +24,10 @@ func Initialize(gameboard: Node) -> void:
 	board = gameboard
 	solution = gameboard.solved_state
 
+func _Scramble() -> void:
+	var scramble_moves: Array[Array] = board.GenerateScramble(5)
+	await Execute_Moves(scramble_moves)
+
 func _Solve() -> void:
 	if board.board == solution:
 		return
@@ -42,8 +46,9 @@ func _Solve() -> void:
 func Generate_Moves() -> void:
 	pass
 
-func Execute_Moves() -> void:
-	pass
+func Execute_Moves(moves: Array[Array]) -> void:
+	for move in moves:
+		await board.Move(move)
 	
 func _insert_tile(number: int) -> void:
 	var current_tile_pos = _find_tile(number, board.board)

@@ -108,3 +108,16 @@ func update_board() -> void:
 	for row_index in range(board_size):
 		for i in board[row_index]:
 			UI_rows[row_index].add_child(i)
+
+
+func GenerateScramble(scramble_length: int) -> Array[Array]:
+	var scramble: Array[Array] = []
+	var horisontal: bool = true
+	for i in range(scramble_length):
+		for index in range(board_size):
+			var move: Array = []
+			var amount: int = randi_range(-board_size+1,board_size-1)
+			move = [horisontal, index, amount]
+			scramble.append(move)
+		horisontal = not horisontal
+	return scramble
