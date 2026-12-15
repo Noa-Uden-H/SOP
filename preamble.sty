@@ -27,7 +27,7 @@
 \usepackage{plimsoll} % Plimsoll logo (termodynamik) symbol: \plimsoll or \stst
 \usepackage{braket} % Dirac mængde-notation
 
-\renewcommand{\arraystretch}{.5}
+\renewcommand{\arraystretch}{1.0}
 
 %---------------------------%
 %---- Figurer, Billeder ----%
@@ -47,6 +47,7 @@
 %--------------------------%
 \usepackage{ragged2e} % Vigtig til text-alignment: \Centering, \RaggedRight, \RaggedLeft, \justifying
 \usepackage{setspace} % \doublespacing, \onehalfspacing, \singlespacing & \begin{spacing}{linestretch}
+\onehalfspacing
 
 %-- Skriftstørrelse og symboler --%
 \usepackage{anyfontsize} % \fontsize{x pt}{1.2*x pt}
@@ -111,7 +112,7 @@
 % Globale længder for tabeller
 \setlength{\arrayrulewidth}{0.1mm}
 \setlength{\tabcolsep}{15pt}
-\renewcommand{\arraystretch}{2}
+%\renewcommand{\arraystretch}{2}
 
 %-------------------------------%
 %---- Selvlavede kommandoer ----%
@@ -256,5 +257,6 @@
 %--------------------------%
 \newcommand{\ans}[1]{\underline{\underline{#1}}}
 \newcommand{\grp}[1]{\mathrm{\mathbf{#1}}}
+\DeclareMathOperator{\sgn}{sgn}
 
 \endinput % Preamble slutter her med denne kommando

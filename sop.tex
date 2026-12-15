@@ -101,10 +101,11 @@ kan være en gruppe, skal de overholde tre betingelser:
 		\forall\;a\in\grp G\;\exists\;a^-\in\grp G\!:a\ast a^-=a^-\ast a=e
 		\label{eq:InverstElement}
 	\end{equation}
-	For hvert element findes et \emph{inverst} element, som for $a$ betegnes $a^-$ 
-	efter notationen i Mogens Esrom Larsens "Gruppeteori" \parencite{larsen}.
+	For hvert element findes et \emph{inverst} element, som for $a$ 
+	betegnes $a^-$ efter notationen i Mogens Esrom Larsens "Gruppeteori" 
+	\parencite{larsen}.
 \end{enumerate}
-Ligning (\ref{eq:KompositionDefinition}) medfører også implicit 
+Ligning (\eqref{eq:KompositionDefinition}) medfører også implicit 
 betingelsen om lukkethed, altså
 \begin{enumerate}
 	\setcounter{enumi}{3}
@@ -170,10 +171,10 @@ følge, har en permutation også et inverst element:
 	\label{eq:PermInv}
 \end{equation}
 Der er $n!$ forskellige permutationer af $n$ elementer, og disse danner en 
-gruppe, som vi kan se overholder \ref{eq:Lukkethed}, da en permutation 
+gruppe, symmetrigruppen $\grp S_n$ \parencite[30]{larsen}, som vi kan se overholder \eqref{eq:Lukkethed}, da en permutation 
 af mængden $\set{1,2,\dots,n}$ er en bijektiv afbildning af mængden på sig 
 selv, så alle permutationer vil frembringe et element i gruppen. Derudover 
-ses det åbenlyst, at \ref{eq:AssociativLov},\ref{eq:InverstElement} og\ref{eq:InverstElement} 
+ses det åbenlyst, at \eqref{eq:AssociativLov},\eqref{eq:NeutraltElement} og \eqref{eq:InverstElement} 
 er overholdt \parencites[29]{larsen}[29-30]{joyner}.
 
 \subsubsection{Cykler og transpositioner}
@@ -183,26 +184,52 @@ generelt som
 	\begin{pmatrix}
 		i	 &	p(i)	&	p^2(i)	&	\dots	&	p^{m-1}(i) \\
 		p(i) &	p^2(i)	&	p^3(i)	&	\dots	&	i
-	\end{pmatrix}=
-	\left(i\;p(i)\;p^2(i)\;\dots\;p^{m-1}(i)\right)
+	\end{pmatrix}
+	=	\left(i\;p(i)\;p^2(i)\;\dots\;p^{m-1}(i)\right)
 	\label{eq:CyklerKort}
 \end{equation}
 Disjunkte cykler kan kommutere, da de ikke påvirker hinanden, og da en 
 cykels orden som gruppeelement er lig dens længde, bliver en permutations 
-orden det mindste fælles multiplum mellem dens disjunkte cykler. Eksempel
-vis vil permutationen $(1\;3\;2\;5\;4)=(1\;3\;2)(5\;4)$ have en orden på 6, 
-altså operationen skal gentages 6 gange for, at mængden vender tilbage til 
-starttilstanden.
+orden det mindste fælles multiplum mellem dens disjunkte cykler. 
+Eksempelvis vil permutationen $(1\;3\;2\;5\;4)=(1\;3\;2)(5\;4)$ have en 
+orden på 6, altså operationen skal gentages 6 gange for, at mængden vender 
+tilbage til starttilstanden.
 
-En cykel af længde $n$ kaldes en $n$-cykel \parencite[30]{joyner}. En 2-
-cykel, altså en ombytning af to elementer, kaldes også en \emph{transposition}. 
-En cykel kan deles op i transpositioner, da 
-$(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)$.
+En cykel af længde $n$ kaldes en $n$-cykel \parencite[30]{joyner}. En 
+2-cykel, altså en ombytning af to elementer, kaldes også en 
+\emph{transposition}. Enhver cykel kan deles op i transpositioner, da 
+$(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)$ \parencite[31]{larsen}. Da 
+det sidste led her er $(n-1)\;n$ betyder det, at en $n$-cykel kan deles op 
+i $n-1$ transpositioner.
 
 \subsubsection{Paritet og fortegn}
+\emph{Pariteten} af et tal er, om det er lige eller ulige. For en 
+permutation kan pariteten findes ud fra de cykler den består af. Da en 
+opdeling af en permutation i disjunkte cykler kun kan give én opdeling 
+(der ses bort fra rækkefølgen, da disjunkte cykler kommuterer) kan 
+\emph{pariteten} for en permutation defineres som pariteten af antallet af 
+cykler af lige længde i opdelingen.
+
+En transpositions orden er 2, og derfor er dens paritet ulige. Da alle 
+cykler kan deles op i transpositioner, kan pariteten af en permutation også 
+findes som pariteten af antallet af transpositioner, dens opdelte cykler 
+består af.
+$$\mathbb{EVT SKRIV LIGNING}$$
 
 \subsubsection{Undergrupper}
+En undergruppe $\grp P$ er en delmængde af en gruppe $\grp G$, som også 
+udgør en gruppe under kompositionen fra $\grp G$ \parencite[11]{larsen}.
+For at være en gruppe skal betingelserne for en gruppe stadig overholdes. 
+For en endelig delmængde $\grp P$ er det nok at den er lukket \eqref{eq:Lukkethed},
+da resten af egenskaberne nedarves fra $\grp G$.
+Derfor er det nok at en endelig delmængde $\grp P$ i $\grp G$ overholder
+\begin{equation}
+	\forall\;a,b\in\grp P\!:a\ast b\in\grp P
+	\label{eq:EndeligUndergruppe}
+\end{equation}
+
 \subsubsection{Frembringere}
+
 \subsubsection{Kommutatorer og konjugering}
 
 \bigskip
