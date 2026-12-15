@@ -112,16 +112,16 @@ func _last_row(first_tile_number: int) -> void:
 
 func _last_row_insert(number: int) -> void:
 	var tile_index: int = _find_tile(number, board.board)[1]
-	if buffer != number:
-		await board.Move([false, board.board_size-1, 1])
-		await _move_bottom_row(board.board_size-tile_index-1)
-		await board.Move([false, board.board_size-1, -1])
-		await _move_bottom_row(tile_index-board.board_size+1)
-	if tile_index == board.board_size-1:
+	if (tile_index == board.board_size-1) and (buffer != number):
 		await _move_bottom_row(1)
 		await board.Move([false, board.board_size-1, 1])
 		await _move_bottom_row(-1)
 		await board.Move([false, board.board_size-1, -1])
+	if (buffer != number):# and (tile_index != board.board_size-1):
+		await board.Move([false, board.board_size-1, 1])
+		await _move_bottom_row(board.board_size-tile_index-1)
+		await board.Move([false, board.board_size-1, -1])
+		await _move_bottom_row(tile_index-board.board_size+1)
 	await _move_bottom_row(board.board_size-(solved_last_row+1))
 	await board.Move([false, board.board_size-1, 1])
 	await _move_bottom_row((solved_last_row+1)-board.board_size)
