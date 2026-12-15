@@ -29,6 +29,7 @@ func _Scramble() -> void:
 	await Execute_Moves(scramble_moves)
 
 func _Solve() -> void:
+	board.move_count = 0
 	if board.board == solution:
 		return
 	for i in range(1,board.board_size**2):
@@ -114,6 +115,10 @@ func _last_row(first_tile_number: int) -> void:
 	current_target_x = 0
 	lowest_solved_rows = -1
 	solved_last_row = 0
+	if board.CheckSolved():
+		$VBoxContainer/MoveCount.text = str(board.move_count)
+		$VBoxContainer/MoveCount.show()
+		board.move_count = 0
 
 func _last_row_insert(number: int) -> void:
 	var tile_index: int = _find_tile(number, board.board)[1]

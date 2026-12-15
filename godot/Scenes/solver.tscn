@@ -18,7 +18,7 @@ script = ExtResource("1_mb2lb")
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1048278140]
 layout_mode = 2
 
-[node name="MoveSequence" type="Label" parent="VBoxContainer" unique_id=323096575]
+[node name="MoveCount" type="Label" parent="VBoxContainer" unique_id=323096575]
 layout_mode = 2
 text = "Moves:"
 horizontal_alignment = 1

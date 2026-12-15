@@ -15,6 +15,8 @@ var _y_step: float
 
 @onready var column = $GameBoardColumn
 
+var move_count: int = 0
+
 func _ready() -> void:
 	_setup_fade()
 	initialize_board()
@@ -89,6 +91,7 @@ func Move(move_array: Array = [false, 0, 0]) -> void:
 		for i in range(board_size):
 			board[i].insert(index,temp_col[i])
 	update_board()
+	move_count += 1
 	await get_tree().process_frame
 
 
@@ -121,3 +124,6 @@ func GenerateScramble(scramble_length: int) -> Array[Array]:
 			scramble.append(move)
 		horisontal = not horisontal
 	return scramble
+
+func CheckSolved() -> bool:
+	return true if board == solved_state else false
