@@ -98,7 +98,7 @@ func _last_row(first_tile_number: int) -> void:
 		await _move_bottom_row(-first_tile_x)
 	
 	for i in range(first_tile_number, board.board_size**2):
-		if (i==first_tile_number) or (i == int(str(board.board[first_tile_y][(i%board.board_size)-1]))):
+		if i == int(str(board.board[first_tile_y][(i%board.board_size)-1])):
 			solved_last_row += 1
 			continue
 		await _last_row_insert(i)
