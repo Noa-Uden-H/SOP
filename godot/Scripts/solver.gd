@@ -111,14 +111,34 @@ func _last_row(first_tile_number: int) -> void:
 		buffer = _update_buffer()
 		solved_last_row += 1
 	
+	buffer = _update_buffer()
+	var last_slot: int = board.board[board.board_size-1][board.board_size-1].tile_number
+	
 	current_target_y = 0
 	current_target_x = 0
 	lowest_solved_rows = -1
 	solved_last_row = 0
-	if board.CheckSolved():
-		$VBoxContainer/MoveCount.text = str(board.move_count)
-		$VBoxContainer/MoveCount.show()
-		board.move_count = 0
+	
+	_solved()
+	
+	# If board is not solved after first pass of _last_row()
+	if (board.board_size % 2 != 0):
+		await _last_row(first_tile_number)
+	
+	for i in range(board.board_size):
+		_move_bottom_row(1)
+		if _solved():
+			return
+	
+	# Resolve odd parity
+	if abs(last_slot - buffer) == board.board_size:
+		_odd_parity(first_tile_number)
+	else:
+		await _move_bottom_row(1)
+		_odd_parity(first_tile_number)
+		if !board.CheckSolved():
+			await _move_bottom_row(1)
+			_odd_parity(first_tile_number)
 
 func _last_row_insert(number: int) -> void:
 	var tile_index: int = _find_tile(number, board.board)[1]
@@ -146,3 +166,37 @@ func _move_bottom_row(amount: int) -> void:
 
 func _get_buffer() -> Tile:
 	return board.board[board.board_size-2][board.board_size-1]
+
+func _odd_parity(first_tile_number: int):
+	var buffer: int = _update_buffer()
+	var loop_amount: int = board.board_size
+	if buffer != first_tile_number:
+		loop_amount -= 1
+	for n in range(loop_amount):
+		await board.Move([false,board.board_size-1,1])
+		await _move_bottom_row(1)
+		await board.Move([false,board.board_size-1,-1])
+		await _move_bottom_row(1)
+	for i in range(board.board_size):
+		await _move_bottom_row(1)
+		if board.CheckSolved():
+				return
+	for i in range(board.board_size):
+		if _check_tile_number(board.board[board.board_size-1][board.board_size-2], board.board_size**2):
+			await _move_bottom_row(1)
+			await board.Move([false,board.board_size-1,1])
+			await _move_bottom_row(-1)
+			await board.Move([false,board.board_size-1,-1])
+			if board.CheckSolved():
+				return
+	await _move_bottom_row(1)
+	var first_tile_index: int = _find_tile(first_tile_number, board.board)[1]
+	await _move_bottom_row(-first_tile_index)
+
+func _solved() -> bool:
+	if board.CheckSolved():
+		$VBoxContainer/MoveCount.text = str(board.move_count)
+		$VBoxContainer/MoveCount.show()
+		board.move_count = 0
+		return true
+	return false
