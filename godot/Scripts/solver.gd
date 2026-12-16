@@ -38,6 +38,10 @@ func _Solve() -> void:
 		current_target_x = next_target[1]
 		if i == board.board_size**2-board.board_size:
 			await _last_row(i+1)
+			# Update movecount after solve
+			$VBoxContainer/MoveCount.text = str(board.move_count)
+			$VBoxContainer/MoveCount.show()
+			board.move_count = 0
 			return
 		
 		await _insert_tile(i)
@@ -111,15 +115,14 @@ func _last_row(first_tile_number: int) -> void:
 		buffer = _update_buffer()
 		solved_last_row += 1
 	
-	buffer = _update_buffer()
-	var last_slot: int = board.board[board.board_size-1][board.board_size-1].tile_number
 	
 	current_target_y = 0
 	current_target_x = 0
 	lowest_solved_rows = -1
 	solved_last_row = 0
 	
-	_solved()
+	if board.CheckSolved():
+		return
 	
 	# If board is not solved after first pass of _last_row()
 	if (board.board_size % 2 != 0):
@@ -127,18 +130,17 @@ func _last_row(first_tile_number: int) -> void:
 	
 	for i in range(board.board_size):
 		_move_bottom_row(1)
-		if _solved():
+		if board.CheckSolved():
 			return
+	
+	buffer = _update_buffer()
+	var last_slot: int = board.board[board.board_size-1][board.board_size-1].tile_number
 	
 	# Resolve odd parity
 	if abs(last_slot - buffer) == board.board_size:
 		_odd_parity(first_tile_number)
-	else:
-		await _move_bottom_row(1)
-		_odd_parity(first_tile_number)
-		if !board.CheckSolved():
-			await _move_bottom_row(1)
-			_odd_parity(first_tile_number)
+		if board.CheckSolved():
+			return
 
 func _last_row_insert(number: int) -> void:
 	var tile_index: int = _find_tile(number, board.board)[1]
@@ -168,7 +170,6 @@ func _get_buffer() -> Tile:
 	return board.board[board.board_size-2][board.board_size-1]
 
 func _odd_parity(first_tile_number: int):
-	var buffer: int = _update_buffer()
 	var loop_amount: int = board.board_size
 	if buffer != first_tile_number:
 		loop_amount -= 1
@@ -178,7 +179,7 @@ func _odd_parity(first_tile_number: int):
 		await board.Move([false,board.board_size-1,-1])
 		await _move_bottom_row(1)
 	for i in range(board.board_size):
-		await _move_bottom_row(1)
+		await _move_bottom_row(-1)
 		if board.CheckSolved():
 				return
 	for i in range(board.board_size):
@@ -192,11 +193,3 @@ func _odd_parity(first_tile_number: int):
 	await _move_bottom_row(1)
 	var first_tile_index: int = _find_tile(first_tile_number, board.board)[1]
 	await _move_bottom_row(-first_tile_index)
-
-func _solved() -> bool:
-	if board.CheckSolved():
-		$VBoxContainer/MoveCount.text = str(board.move_count)
-		$VBoxContainer/MoveCount.show()
-		board.move_count = 0
-		return true
-	return false
