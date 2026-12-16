@@ -73,32 +73,32 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 % ------------------------ Redegørelse  ------------------------ %
 \section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}\label{1}
 En matematisk gruppe er et par bestående af en mængde $\grp G$ og en binær 
-komposition $\ast$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
+komposition $\*$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
 et tredje element, som også er i $\grp G$. Kompositionen defineres formelt 
 som
 \begin{equation}
-	\ast:(a,b)\in\grp G\x\grp G\to a\ast b\in\grp G
+	\*:(a,b)\in\grp G\x\grp G\to a\* b\in\grp G
 	\label{eq:KompositionDefinition}
 \end{equation}
-Operationen $\ast$ defineres altså her som en operation, som fører to 
+Operationen $\*$ defineres altså her som en operation, som fører to 
 elementer, $a$ og $b$, i krydsproduktet $\grp G\x\grp G$ over i 
-elementet $a\ast b$ i mængden $\grp G$. For at en mængde og en komposition 
+elementet $a\* b$ i mængden $\grp G$. For at en mængde og en komposition 
 kan være en gruppe, skal de overholde tre betingelser:
 \begin{enumerate}
 	\item Den associative lov
 	\begin{equation}
-		\forall\;a,b,c\in\grp G\!:(a\ast b)\ast c=a\ast(b\ast c)
+		\forall\;a,b,c\in\grp G\!:(a\* b)\* c=a\*(b\* c)
 		\label{eq:AssociativLov}
 	\end{equation}
 	\item Neutralt element
 	\begin{equation}
-		\exists\;e\in\grp G\;\forall\;a\in\grp G\!:e\ast a=a\ast e=a
+		\exists\;e\in\grp G\;\forall\;a\in\grp G\!:e\* a=a\* e=a
 		\label{eq:NeutraltElement}
 	\end{equation}
 	Der findes et \emph{neutralt} element, som betegnes $e$.
 	\item Inverst element
 	\begin{equation}
-		\forall\;a\in\grp G\;\exists\;a^-\in\grp G\!:a\ast a^-=a^-\ast a=e
+		\forall\;a\in\grp G\;\exists\;a^-\in\grp G\!:a\* a^-=a^-\* a=e
 		\label{eq:InverstElement}
 	\end{equation}
 	For hvert element findes et \emph{inverst} element, som for $a$ 
@@ -111,21 +111,21 @@ lukkethed, altså
 	\setcounter{enumi}{3}
 	\item Lukkethed
 	\begin{equation}
-		\forall\;a,b\in\grp G\!:a\ast b\in\grp G
+		\forall\;a,b\in\grp G\!:a\* b\in\grp G
 		\label{eq:Lukkethed}
 	\end{equation}
 \end{enumerate}
-Kort sagt kan det siges, at en gruppe $(\grp G,\ast)$, som kan skrives kort 
-som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\ast$, som 
+Kort sagt kan det siges, at en gruppe $(\grp G,\*)$, som kan skrives kort 
+som $\grp G$, er et par af en mængde $\grp G$ og en komposition $\*$, som 
 opfylder den associative lov, indeholder et neutralt og inverst element, og 
-som er lukket under $\ast$ \parencites[8-9]{larsen}[7]{milne}.
+som er lukket under $\*$ \parencites[8-9]{larsen}[7]{milne}.
 
 \subsection{Grundlæggende egenskaber for en gruppe}
 En gruppe behøver ikke at overholde den kommutative lov, men hvis loven 
 gælder for en gruppe $\grp G$ kaldes gruppen \emph{abelsk} (Efter den norske 
 matematiker N. H. Abel \parencite[9]{larsen}):
 \begin{equation}
-	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
+	\forall\;a,b\in\grp G\!:a\* b=b\* a
 	\label{eq:Abelsk}
 \end{equation}
 Antallet af elementer i en gruppe, $\grp G$, kaldes gruppens orden og 
@@ -150,9 +150,9 @@ antallet af gange et træk skal udføres på den løste position for at vende ti
 til den igen.
 
 \subsection{Permutationer og undergrupper} \label{PermOgUndergrp}
-En \emph{permutation} er en ændring i rækkefølgen af en række elementer, 
-eksempelvis når man blander et sæt spillekort eller. Permutationen, som 
-flytter elementet på pladsen $i$ til plads $p(i)$, betegnes:
+En \emph{permutation} er en ændring i rækkefølgen af en række elementer, eksempelvis når
+man blander et sæt spillekort eller ændrer rækkefølgen af bøger på en hylde.
+Permutationen, som flytter elementet på pladsen $i$ til plads $p(i)$, betegnes:
 \begin{equation}
 	\begin{pmatrix}
 		1	 &	2	 &	\dots	&	n\\
@@ -251,7 +251,7 @@ For en endelig delmængde $\grp P$ er det nok at den er lukket \cref{eq:Lukkethe
 da resten af egenskaberne nedarves fra $\grp G$. Derfor er det nok at en 
 endelig delmængde $\grp P$ i $\grp G$ overholder
 \begin{equation}
-	\forall\;a,b\in\grp P\!:a\ast b\in\grp P
+	\forall\;a,b\in\grp P\!:a\* b\in\grp P
 	\label{eq:EndeligUndergruppe}
 \end{equation}
 \parencite[11+12]{larsen}
@@ -272,32 +272,66 @@ gruppen. Formelt formuleret er en gruppe $\grp G$ cyklisk hvis den opfylder
 \end{equation}
 \parencite[14]{larsen}
 
-\subsubsection{Kommutatorer og konjugering}
+\subsubsection{Kommutatorer og konjugering}\label{KommOgKonj}
+For to elementer $g,h\in\grp G$ kaldes elementet $[g,h]=g\*h\*g^-\*h^-$ for kommutatoren
+af $g$ og $h$. $[g,h]=e=1$ gælder hvis og kun hvis $g$ og $h$ kommuterer. 
+Kommutatorgruppen $\grp G'$ for gruppen $\grp G$ er den undergruppe i $\grp G$, som er
+frembragt af alle kommutatorer i $\grp G$
+\begin{equation}
+	\set{[g,h]|g,h\in\grp G}
+	\label{eq:Kommutatorgruppen}
+\end{equation}
+En kommutator kan bruges til at få de uønskede effekter af et træk til at "gå ud med 
+hinanden" i et kombinationspuslespil, så man kun står tilbage med de ønksede effekter af
+et træk \parencite[83-83]{joyner}.
 
+For to elementer $g,h\in\grp G$ kaldes elementet $g^h=h\*g\*h^-$ for $g$ \emph{konjugeret}
+med $h$. I et kombinationspuslespil kan dette bruges til at "flytte" et træk til et andet
+sted på puslespillet, hvorved $h$ får en rolle som et "opsætningstræk", inden operationen 
+$g$ udføres. Til sidst omgøres opsætningen så med $h^-$. 
 
-\begin{itemize}
-	\item Definition af permutationer på $n$ elementer
-	\item Cyklisk notation
-	\item Transpositioner
-	\item Paritet og fortegn
-	\item Undergruppe
-	\begin{enumerate}
-		\item Krav: u) og eu) ($\forall a,b\in\grp P:a\ast b^-\in\grp P,\forall a,b\in\grp P:a\ast b\in\grp P$)
-	\end{enumerate}
-	\item Frembringere
-	\item Kommutatorer og konjugering
-\end{itemize}
-
-\subsection{Sideklasser, normale undergrupper og kvotientgrupper}
-Kort, bygget på intuition
-\begin{itemize}
-	\item Sideklasser -> ikke abelsk = højre/venstre
-	\item Normale undergrupper
-	\item Kvotientgrupper
-\end{itemize}
+%\subsection{EVT. Sideklasser, normale undergrupper og kvotientgrupper}
+%Hvis en gruppe $\grp G$ ikke er abelsk og $\grp P$ er en undergruppe i $\grp G$, må
+%$a\*\grp P$ være forskellig fra $\grp P\*a$. Dette skaber to slags \emph{sideklasser}:
+%\begin{align}
+%	&\grp P\*a=\set{x\*a|x\in\grp P}
+%	&&\text{en }\textit{højre sideklasse}\text{ til }\grp P \label{eq:HSidekl}
+%	\\
+%	&\grp P\*a=\set{x\*a|x\in\grp P}
+%	&&\text{en }\textit{venstre sideklasse}\text{ til }\grp P \label{eq:VSidekl}
+%\end{align}
+%\parencite[16-17]{larsen}.
+%En sideklasse $\grp P\*a$ til en undergruppe $\grp P$ er altid lige så stor som $\grp P$.
+%Dette kan ses ved at definere en afbildning fra $\grp P$ til $\grp P\*a$
+%\begin{equation}
+%	f\!:\!x\in\grp P\to x\*a\in\grp P\*a
+%	\label{eq:BevisOrdPLigOrdPa}
+%\end{equation}
+%
+%--
+%
+%Kort, bygget på intuition
+%\begin{itemize}
+%	\item Sideklasser -> ikke abelsk = højre/venstre
+%	\item Normale undergrupper
+%	\item Kvotientgrupper
+%\end{itemize}
 
 \subsection{Homomorfier og isomorfier}
-Homomorfier og isomorfier
+En \emph{homomorfi} er en afbildning $\varphi:\grp G\to\grp P$ af en gruppe $\grp G$
+ind i en gruppe $\grp P$, som
+opfylder
+\begin{equation}
+	\forall\;a,b\in\grp G\!:\varphi(a\*b)=\varphi(a)\*\varphi(b)
+	\label{eq:Homomorfi}
+\end{equation}
+En \emph{isomorfi} er en homomorfi, som er bijektiv. To grupper $\grp G$ og $\grp P$ som 
+er isomorfe skrives $\grp G\simeq\grp P$, hvilket betyder, at de har samme gruppestruktur,
+men at de stadig kan fortolkes forskelligt og bruge forskellig notation.
+\parencite[22-23]{larsen}.
+Et eksempel på en homomorfi er $\sgn$ funktionen (\ref{eq:Signum}), som kan beskrives som en afbildning af
+$\grp S_n$ ind i gruppen $\left(\set{1,-1},\cdot\right)$, da
+$\sgn(\sigma\tau)=\sgn(\sigma)\cdot\sgn(\tau)$ \parencite[33]{larsen}.
 
 % ------------------------- Anvendelse ------------------------- %
 \section{Anvendelse af gruppeteori på Loopover}\label{2}
@@ -314,9 +348,9 @@ brættet, som vist på \cref{fig:loopover}.
 	\label{fig:loopover}
 \end{figure}
 For at beskrive Loopover-puslespillet med gruppeteori defineres gruppen 
-$\grp L_n = \set{\grp O_n,\ast}$, hvor $\grp O_n$ er mængden af lovlige 
+$\grp L_n = \set{\grp O_n,\*}$, hvor $\grp O_n$ er mængden af lovlige 
 operationer (række- og kolonneryk) i Loopover på et bræt af størrelse 
-$n\x n$, og $\ast$ er sammensætningen af disse operationer. For at 
+$n\x n$, og $\*$ er sammensætningen af disse operationer. For at 
 $\grp L_n$ er en gruppe skal den opfylde betingelserne beskrevet i \cref{1}.
 
 For at bevise, at Loopover overholder betingelserne for en gruppe, bevises 
