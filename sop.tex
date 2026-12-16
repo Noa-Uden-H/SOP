@@ -122,7 +122,7 @@ som er lukket under $\ast$ \parencites[8-9]{larsen}[7]{milne}.
 
 \subsection{Grundlæggende egenskaber for en gruppe}
 En gruppe behøver ikke at overholde den kommutative lov, men hvis loven 
-gælder for en gruppe $\grp G$ kaldes gruppen "abelsk" (Efter den norske 
+gælder for en gruppe $\grp G$ kaldes gruppen \emph{abelsk} (Efter den norske 
 matematiker N. H. Abel \parencite[9]{larsen}):
 \begin{equation}
 	\forall\;a,b\in\grp G\!:a\ast b=b\ast a
@@ -132,10 +132,15 @@ Antallet af elementer i en gruppe, $\grp G$, kaldes gruppens orden og
 betegnes $|\grp G|$. Hvis en gruppes orden er endelig kan gruppen kaldes 
 \emph{endelig}.
 
-\begin{itemize}
-	\item Abelsk/ikke abelsk
-	\item Orden (gruppe/elementer)
-\end{itemize}
+Et elements orden, betegnet $|g|$, er det mindste positive heltal $k$, så
+\begin{equation}
+	g^k=e
+	\label{eq:ElementsOrden}
+\end{equation}
+Det betyder kort sagt, at et elements orden er, hvor mange gange $g$ skal udføres
+på $e$ for at komme tilbage til $e$ igen. På et kombinationspuslespil kan det ses
+som antallet af gange et træk skal udføres på den løste position for at vende
+tilbage til den igen.
 
 \subsection{Permutationer og undergrupper} \label{PermOgUndergrp}
 En \emph{permutation} er en ændring i rækkefølgen af en række elementer, 
@@ -235,12 +240,20 @@ endelig delmængde $\grp P$ i $\grp G$ overholder
 \end{equation}
 \parencite[11+12]{larsen}
 
-\subsubsection{Frembringere}
+\subsubsection{Frembringere og cykliske grupper}
 Larsen skriver i "Gruppeteori": \emph{"For et fast valgt $a$ i en gruppe 
 $\grp G$ udgør mængden $\grp A=\set{a^n|n\in\mathbb Z}$ en undergruppe, 
 som tillige er abelsk."} \parencite[13]{larsen}. Kort sagt betyder det, at
-mængden som dannes ved at tage , er en undergruppe i $\grp G$. Denne 
-undergruppe kaldes den af $a$ \emph{frembragte} undergruppe i $\grp G$.
+mængden som dannes ved at gentage kompositionen på et element $a$, er en 
+undergruppe i $\grp G$. Denne undergruppe kaldes den af $a$ \emph{frembragte}
+undergruppe i $\grp G$ og betegnes $\braket a$.
+
+En gruppe kaldes cyklisk, hvis der findes et element som kan frembringe hele
+gruppen. Formelt formuleret er en gruppe $\grp G$ cyklisk hvis den opfylder
+\begin{equation}
+	\exists\;g\in\grp G\!:\grp G=\braket g=\set{g^n|n\in\mathbb Z}
+	\label{eq:Cyklisk}
+\end{equation}
 
 \subsubsection{Kommutatorer og konjugering}
 
@@ -260,11 +273,11 @@ undergruppe kaldes den af $a$ \emph{frembragte} undergruppe i $\grp G$.
 
 \subsection{Sideklasser, normale undergrupper og kvotientgrupper}
 Kort, bygget på intuition
-\begin{enumerate}
+\begin{itemize}
 	\item Sideklasser -> ikke abelsk = højre/venstre
 	\item Normale undergrupper
 	\item Kvotientgrupper
-\end{enumerate}
+\end{itemize}
 
 \subsection{Homomorfier og isomorfier}
 Homomorfier og isomorfier
