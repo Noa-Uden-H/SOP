@@ -156,6 +156,37 @@
 \newcommand\pdfsubject[1]{\hypersetup{pdfsubject={#1}}}
 \newcommand\pdfkeywords[1]{\hypersetup{pdfkeywords={#1}}}
 
+% Fremhæv referencer - både navn og tal (#2...#3 sørger for at hyperlinks fungerer)
+\usepackage[nameinlink]{cleveref}
+
+\crefformat{section}{\textit{afsnit~#2#1#3}}
+\Crefformat{section}{\textit{Afsnit~#2#1#3}}
+\crefmultiformat{section}{\textit{afsnit~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\Crefmultiformat{section}{\textit{Afsnit~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\crefrangeformat{section}{\textit{afsnit~#3#1#4--#5#2#6}}
+\Crefrangeformat{section}{\textit{Afsnit~#3#1#4--#5#2#6}}
+
+\crefformat{equation}{\textit{ligning~(#2#1#3)}}
+\Crefformat{equation}{\textit{Ligning~(#2#1#3)}}
+\crefmultiformat{equation}{\textit{ligninger~(#2#1#3)}}{ og~\textit{(#2#1#3)}}{,~\textit{(#2#1#3)}}{ og~\textit{(#2#1#3)}}
+\Crefmultiformat{equation}{\textit{Ligninger~(#2#1#3)}}{ og~\textit{(#2#1#3)}}{,~\textit{(#2#1#3)}}{ og~\textit{(#2#1#3)}}
+\crefrangeformat{equation}{\textit{ligningerne~(#3#1#4)--(#5#2#6)}}
+\Crefrangeformat{equation}{\textit{Ligningerne~(#3#1#4)--(#5#2#6)}}
+
+\crefformat{figure}{\textit{figur~#2#1#3}}
+\Crefformat{figure}{\textit{Figur~#2#1#3}}
+\crefmultiformat{figure}{\textit{Fig.~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\Crefmultiformat{figure}{\textit{Fig.~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\crefrangeformat{figure}{\textit{Fig.~#3#1#4--#5#2#6}}
+\Crefrangeformat{figure}{\textit{Fig.~#3#1#4--#5#2#6}}
+
+\crefformat{table}{\textit{tabel~#2#1#3}}
+\Crefformat{table}{\textit{Tabel~#2#1#3}}
+\crefmultiformat{table}{\textit{tabeller~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\Crefmultiformat{table}{\textit{Tabeller~#2#1#3}}{ og~\textit{#2#1#3}}{,~\textit{#2#1#3}}{ og~\textit{#2#1#3}}
+\crefrangeformat{table}{\textit{tabellerne~#3#1#4--#5#2#6}}
+\Crefrangeformat{table}{\textit{Tabellerne~#3#1#4--#5#2#6}}
+
 %-------------------------------------------------%
 %---- Modifikationer til Indholdsfortegnelsen ----%
 %-------------------------------------------------%
@@ -257,6 +288,7 @@
 %--------------------------%
 \newcommand{\ans}[1]{\underline{\underline{#1}}}
 \newcommand{\grp}[1]{\mathrm{\mathbf{#1}}}
+\newcommand{\x}{\times}
 \DeclareMathOperator{\sgn}{sgn}
 
 \endinput % Preamble slutter her med denne kommando
