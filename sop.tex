@@ -30,15 +30,6 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 
 \thispagestyle{empty}
 \newpage
-% ---------------------------------------------------- %
-% ---------------------- Resume ---------------------- %
-% ---------------------------------------------------- %
-\section*{Resume}
-\lipsum[1]
-
-
-\thispagestyle{empty}
-\newpage
 % ----------------------------------------------------- %
 % ---------------------- Forside ---------------------- %
 % ----------------------------------------------------- %
@@ -54,6 +45,15 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 
 \thispagestyle{empty}
 \pagebreak
+% ---------------------------------------------------- %
+% ---------------------- Resume ---------------------- %
+% ---------------------------------------------------- %
+\section*{Resume}
+\lipsum[1]
+
+
+\thispagestyle{empty}
+\newpage
 % --------------------------------------------- %
 % ------------ Indholdsfortegnelse ------------ %
 % --------------------------------------------- %
@@ -178,7 +178,7 @@ alle permutationer vil frembringe et element i gruppen. Da
 funktionssammensætning er associativ og permutationer som forklaret før kan
 beskrives som afbildninger er \cref{eq:AssociativLov} opfyldt. Derudover er
 det vist ovenfor, at \crefrange{eq:AssociativLov}{eq:InverstElement} er 
-overholdt \parencites[29]{larsen}[29-30]{joyner}.
+overholdt \parencites[29-30]{joyner}[29]{larsen}.
 
 \subsubsection{Cykler og transpositioner}
 En permutation kan inddeles i cykler af disjunkte mængder, der kan skrives 
@@ -201,9 +201,12 @@ tilbage til starttilstanden.
 En cykel af længde $n$ kaldes en $n$-cykel \parencite[30]{joyner}. En 
 2-cykel, altså en ombytning af to elementer, kaldes også en 
 \emph{transposition}. Enhver cykel kan deles op i transpositioner, da 
-$(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)$ \parencite[31]{larsen}. Da 
-det sidste led her er $(n-1)\;n$ betyder det, at en $n$-cykel kan deles op 
-i $n-1$ transpositioner.
+\begin{equation}
+	(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)
+	\label{eq:OpdelingTransp}
+\end{equation}
+\parencite[31]{larsen}. Da det sidste led her er $(n-1)\;n$ betyder det, at
+en $n$-cykel kan deles op i $n-1$ transpositioner.
 
 \subsubsection{Paritet og fortegn}
 \emph{Pariteten} af et tal er, om det er lige eller ulige. For en 
@@ -216,7 +219,7 @@ cykler af lige længde i opdelingen.
 En transpositions orden er 2, og derfor er dens paritet ulige. Da alle 
 cykler kan deles op i transpositioner, kan pariteten af en permutation også 
 findes som pariteten af antallet af transpositioner, dens opdelte cykler 
-består af.
+består af \parencites[30-31]{joyner}[30-31]{larsen}.
 $$\mathbb{EVT SKRIV LIGNING}$$
 
 \subsubsection{Undergrupper}
@@ -241,26 +244,7 @@ undergruppe kaldes den af $a$ \emph{frembragte} undergruppe i $\grp G$.
 
 \subsubsection{Kommutatorer og konjugering}
 
-\bigskip
-omflytning af elementer på en række pladser 
-til nye pladser. Det ses nemmest ved et eksempel:
-\begin{equation*}
-	\begin{pmatrix}
-		1	&	2	&	3	&	4	&	5\\
-		1	&	2	&	3	&	4	&	5
-	\end{pmatrix}
-	\begin{pmatrix}
-		1	&	2	&	3	&	4	&	5\\
-		2	&	4	&	1	&	5	&	3
-	\end{pmatrix}
-	=
-	\begin{pmatrix}
-		1	&	2	&	3	&	4	&	5\\
-		3	&	1	&	5	&	2	&	4
-	\end{pmatrix}
-\end{equation*}
 
-Generelt set kan det skrives som
 \begin{itemize}
 	\item Definition af permutationer på $n$ elementer
 	\item Cyklisk notation
@@ -307,25 +291,25 @@ $\grp L_n$ er en gruppe skal den opfylde betingelserne beskrevet i \cref{1}.
 
 For at bevise, at Loopover overholder betingelserne for en gruppe, bevises 
 opfyldelsen af hver betingelse. Her er det nyttigt først at se på gruppen 
-af alle mulige positioner, her betegnet $\grp L_L$, som fremkommer af både 
+af alle mulige positioner, her betegnet $\grp L$, som fremkommer af både 
 lovlige og ulovlige træk (ombytning af felter).
 Enhver position af puslespillet kan identificeres med de operationer, som 
 fører til positionen fra den løste tilstand. Derfor må det betyde, at 
-ordenen af $\grp L_L$ er lig antallet af mulige positioner, hvilket er 
+ordenen af $\grp L$ er lig antallet af mulige positioner, hvilket er 
 $(n^2)!$ for et bræt af størrelse $n\x n$. Derudover betyder det, at
-$\grp L_L\simeq\grp S_{n^2}$, hvor $n$ også betegner størrelsen af 
-puslespillet. Dette betyder også, at operationer på $\grp L_L$ kan 
+$\grp L\simeq\grp S_{n^2}$, hvor $n$ også betegner størrelsen af 
+puslespillet. Dette betyder også, at operationer på $\grp L$ kan 
 beskrives som permutationerne i $\grp S_{n^2}$.
 
 Opfyldelse af \crefrange{eq:AssociativLov}{eq:Lukkethed} bevises:
 \begin{itemize}
 	\item \textbf{Lukkethed, \cref{eq:Lukkethed}}:
-	Enhver operation eller sammensætning af disse i $\grp L_L$ må føre til 
-	en position i $\grp L_L$, da alle operationer pr. definition 
+	Enhver operation eller sammensætning af disse i $\grp L$ må føre til 
+	en position i $\grp L$, da alle operationer pr. definition 
 	overholder dette.
 	\item \textbf{Associativ lov, \cref{eq:AssociativLov}}:
 	Sammensætning af permutationer er associativ, så den associative lov
-	gælder altså for $\grp L_L$.
+	gælder altså for $\grp L$.
 	\item \textbf{Neutralt element, \cref{eq:NeutraltElement}}:
 	Som vist i \cref{PermOgUndergrp} indeholder den symmetriske gruppe et
 	neutralt element. Hvis hver plads i Loopover betegnes et heltalligt 
@@ -338,7 +322,7 @@ Opfyldelse af \crefrange{eq:AssociativLov}{eq:Lukkethed} bevises:
 	\item \textbf{Inverst element, \cref{eq:InverstElement}}:
 	Ligesom med det neutrale element er det vist i \cref{PermOgUndergrp},
 	at hver permutation har et inverst element i den symmetriske gruppe, 
-	og derfor er der et inverst element til alle elementer i $\grp L_L$.
+	og derfor er der et inverst element til alle elementer i $\grp L$.
 
 	For at beskrive et træk i Loopover ses der på et eksempel: Øverste 
 	række i et 5$\x$5-puslespil rykkes et felt til højre, således at 
@@ -348,8 +332,29 @@ Opfyldelse af \crefrange{eq:AssociativLov}{eq:Lukkethed} bevises:
 \end{itemize}
 
 For at kunne anvende gruppeteori direkte på Loopover må det nu bevises, at
-$\grp L_n$ er en undergruppe i $\grp L_L$ ud fra \cref{eq:EndeligUndergruppe}.
-Et træk på et 5x5
+$\grp L_n$ er en undergruppe i $\grp L$ ud fra \cref{eq:EndeligUndergruppe}.
+Pr. definition består $\grp L_n$ kun af lovlige operationer, og derfor kan
+ingen operationer i $\grp L_n$ resultere i en ulovlig position. Altså er
+\cref{eq:EndeligUndergruppe} overholdt. \Crefrange{eq:AssociativLov}{eq:InverstElement}
+nedarves fra $\grp L$ uden problemer, og derfor er $\grp L_n$ en
+undergruppe i $\grp L$.
+
+\subsection{Paritet i Loopover}
+På et Loopover-bræt af størrelse $n\x n$, er alle træk en $n$-cykel. Det vil 
+også sige, at alle træk har samme paritet. På en ulige brætstørrelse er
+pariteten af alle trækkene lige, da en ulige $n$-cykel vil bestå af et lige antal
+transpositioner og derfor have lige paritet. På en lige brætstørrelse har alle
+træk så en lige længde, hvilket vil sige, at trækkenes paritet er ulige.
+
+I praksis betyder det, at et Loopover bræt med en ulige sidelængde aldrig vil 
+kunne være i en position, hvor der er et ulige antal af transpositioner, da hvert
+træk vil udføre et lige antal transpositioner.
+På et Loopover puslespil med lige sidelængde, skifter pariteten fra lige til 
+ulige med hvert træk, så i en position med ulige paritet betyder det, at der er
+blevet udført et ulige antal træk fra den løste position. Dette kan udnyttes når
+puslespillet skal løses ved at foretage et enkelt træk for at gøre pariteten lige,
+for derefter at løse puslespillet med et lige antal træk, da dette bevarer den 
+lige paritet. 
 
 % ------------------------ Udarbejdning ------------------------ %
 \section{Udarbejdning af løsningsalgoritme til Loopover}\label{3}
@@ -363,7 +368,7 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}\label{5}
 % ------------------------- Konklusion ------------------------- %
 \section{Konklusion}\label{konklusion}
-\parencite{alderson}, \parencite{brilliant}, \parencite{key}, \parencite{joyner}
+\parencite{alderson}, \parencite{brilliant}, \parencite{huang}, \parencite{joyner}
 \newpage
 % ----------------------------------------- %
 % ------------ Litteraturliste ------------ %
