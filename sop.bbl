@@ -42,36 +42,56 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{https://github.com/JonathanAlderson/LoopOver}
+      \field{day}{13}
+      \field{howpublished}{github.com}
       \field{month}{10}
-      \field{note}{Lokaliseret 14. september 2026}
       \field{title}{LoopOver}
+      \field{urlday}{14}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
       \field{year}{2019}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/JonathanAlderson/LoopOver
+      \endverb
+      \verb{url}
+      \verb https://github.com/JonathanAlderson/LoopOver
+      \endverb
     \endentry
     \entry{brilliant}{misc}{}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=7cf0dd93132ce13d1c6e002fd167080c}{%
-           family={brilliant.org},
-           familyi={b\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=6aab6bb2cd13281b7f9c385e228ed70f}{%
+           family={Brilliant},
+           familyi={B\bibinitperiod}}}%
       }
-      \strng{namehash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{fullhash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{fullhashraw}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{bibnamehash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{authorbibnamehash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{authornamehash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{authorfullhash}{7cf0dd93132ce13d1c6e002fd167080c}
-      \strng{authorfullhashraw}{7cf0dd93132ce13d1c6e002fd167080c}
-      \field{sortinit}{b}
+      \strng{namehash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{fullhash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{fullhashraw}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{bibnamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{authorbibnamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{authornamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{authorfullhash}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \strng{authorfullhashraw}{6aab6bb2cd13281b7f9c385e228ed70f}
+      \field{sortinit}{B}
       \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{https://brilliant.org/wiki/group-theory-introduction/}
-      \field{note}{Lokaliseret 14. september 2026}
+      \field{howpublished}{brilliant.org}
       \field{title}{Group Theory}
+      \field{urlday}{14}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
       \field{year}{i.å.}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://brilliant.org/wiki/group-theory-introduction/
+      \endverb
+      \verb{url}
+      \verb https://brilliant.org/wiki/group-theory-introduction/
+      \endverb
     \endentry
     \entry{key}{misc}{}{}
       \name{author}{1}{}{%
@@ -96,9 +116,22 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{https://openprocessing.org/@carykh/580366}
+      \field{day}{21}
+      \field{howpublished}{openprocessing.org}
+      \field{month}{8}
       \field{title}{Loopover v1.2}
+      \field{urlday}{14}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
       \field{year}{2018}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://openprocessing.org/@carykh/580366
+      \endverb
+      \verb{url}
+      \verb https://openprocessing.org/@carykh/580366
+      \endverb
     \endentry
     \entry{joyner}{book}{}{}
       \name{author}{1}{}{%
@@ -139,7 +172,7 @@
            givenun=0}}%
       }
       \list{publisher}{1}{%
-        {Nyt Nordisk Forlag Arnold Busck - Københaven}%
+        {Nyt Nordisk Forlag Arnold Busck: Københaven}%
       }
       \strng{namehash}{cbd8bfbe5b0d139571436ca2af906ebc}
       \strng{fullhash}{cbd8bfbe5b0d139571436ca2af906ebc}
@@ -181,11 +214,21 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Available at www.jmilne.org/math/}
+      \field{howpublished}{www.jmilne.org/math/}
       \field{title}{Group Theory (v4.01)}
+      \field{urlday}{14}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
       \field{year}{2025}
+      \field{urldateera}{ce}
       \field{pages}{139}
       \range{pages}{1}
+      \verb{urlraw}
+      \verb https://www.jmilne.org/math/CourseNotes/GT.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.jmilne.org/math/CourseNotes/GT.pdf
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

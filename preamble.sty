@@ -231,6 +231,55 @@
 \usepackage[style=authoryear]{biblatex} % Pakke til bibliografi, en anden er BibTeX
 \usepackage{csquotes}
 \addbibresource{sop.bib}
+\DefineBibliographyStrings{danish}{
+  urlseen = {Lokaliseret},
+}
+
+\setlength{\bibitemsep}{\baselineskip}
+
+% Book title is italic; misc title stays in quotes
+\DeclareFieldFormat[book]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat[misc]{title}{\mkbibquote{#1}}
+
+% Italicize howpublished
+\DeclareFieldFormat{howpublished}{\mkbibemph{#1}}
+
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \printnames{author}%
+  \iffieldundef{year}{}{\setunit{\space}\printfield{year}}%
+  \setunit{}\printtext{:}\space
+  \usebibmacro{title}%
+  \setunit{}\par\nobreak
+  \printlist{publisher}%
+  \setunit{}\usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \printnames{author}%
+  \iffieldundef{year}{}{\setunit{\space}\printfield{year}}%
+  \setunit{}\printtext{:}\space
+  \usebibmacro{title}%
+  \setunit{}\par\nobreak
+  \printfield{howpublished}%
+  \iffieldundef{day}
+    {}
+    {\iffieldundef{howpublished}{}{\addcomma\space}%
+     \printfield{day}\adddot\space\printfield{month}}%
+  \iffieldundef{url}
+    {}
+    {\setunit{}\par\nobreak
+     \printtext{URL:\space}\url{\thefield{url}}}%
+  \iffieldundef{urlyear}
+    {}
+    {\setunit{}\par\nobreak
+     \usebibmacro{urldate}}%
+  \setunit{}\usebibmacro{finentry}}
+
+\renewcommand*{\finentrypunct}{}
+
 %\usepackage[nottoc,notlof,notlot,numbib]{tocbibind} % Tilbøj bibliografi til TOC
 %\bibliographystyle{dk-apali} % Bibliografi format
 %\setlength{\bibsep}{0.3cm} % Længde mellem entries
