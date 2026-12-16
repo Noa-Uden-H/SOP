@@ -91,7 +91,7 @@ func Move(move_array: Array = [false, 0, 0]) -> void:
 		for i in range(board_size):
 			board[i].insert(index,temp_col[i])
 	update_board()
-	move_count += 1
+	move_count += abs(amount)
 	await get_tree().process_frame
 
 
