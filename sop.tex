@@ -132,15 +132,22 @@ Antallet af elementer i en gruppe, $\grp G$, kaldes gruppens orden og
 betegnes $|\grp G|$. Hvis en gruppes orden er endelig kan gruppen kaldes 
 \emph{endelig}.
 
-Et elements orden, betegnet $|g|$, er det mindste positive heltal $k$, så
+Et elements orden, betegnet $|g|$, er ordenen af den undergruppe, som elementet 
+frembringer (se \ref{FrembrOgCyklGrp}), $\set{a^n|n\in\mathbb Z}$
+\parencite[17-18]{larsen}. I en endelig gruppe må alle elementer have en endelig
+orden, da der jo er en endelig grænse for, hvor mange elementer, der er i gruppen.
+I en endelig gruppe kan et element have en endelig orden, men har det altså ikke 
+nødvendigvis.
+Matematisk kan det formuleres, at et elements orden er det mindste positive
+heltal $k$, således at
 \begin{equation}
 	g^k=e
 	\label{eq:ElementsOrden}
 \end{equation}
 Det betyder kort sagt, at et elements orden er, hvor mange gange $g$ skal udføres
-på $e$ for at komme tilbage til $e$ igen. På et kombinationspuslespil kan det ses
-som antallet af gange et træk skal udføres på den løste position for at vende
-tilbage til den igen.
+på $e$ for at komme tilbage til $e$ igen. På et kombinationspuslespil er det så
+antallet af gange et træk skal udføres på den løste position for at vende tilbage
+til den igen.
 
 \subsection{Permutationer og undergrupper} \label{PermOgUndergrp}
 En \emph{permutation} er en ændring i rækkefølgen af en række elementer, 
@@ -225,7 +232,16 @@ En transpositions orden er 2, og derfor er dens paritet ulige. Da alle
 cykler kan deles op i transpositioner, kan pariteten af en permutation også 
 findes som pariteten af antallet af transpositioner, dens opdelte cykler 
 består af \parencites[30-31]{joyner}[30-31]{larsen}.
-$$\mathbb{EVT SKRIV LIGNING}$$
+
+Pariteten af en permutation $\sigma$ kan også beskrives som fortegnet, $\sgn$, og
+kan beregnes ud fra antallet af transpositioner $swap(\sigma)$ i permutationen
+\begin{equation}
+	\sgn(\sigma)=-1^{swap(\sigma)}
+	\label{eq:Signum}
+\end{equation}
+Her bliver fortegnet for en permutation med et ulige antal transpositioner (lige
+paritet) altså positivt ($+1$), mens det er negativt ($-1$) for en permutation
+med et lige antal transpositioner \parencite[30-31]{joyner}.
 
 \subsubsection{Undergrupper}
 En undergruppe $\grp P$ er en delmængde af en gruppe $\grp G$, som også 
@@ -240,7 +256,7 @@ endelig delmængde $\grp P$ i $\grp G$ overholder
 \end{equation}
 \parencite[11+12]{larsen}
 
-\subsubsection{Frembringere og cykliske grupper}
+\subsubsection{Frembringere og cykliske grupper} \label{FrembrOgCyklGrp}
 Larsen skriver i "Gruppeteori": \emph{"For et fast valgt $a$ i en gruppe 
 $\grp G$ udgør mængden $\grp A=\set{a^n|n\in\mathbb Z}$ en undergruppe, 
 som tillige er abelsk."} \parencite[13]{larsen}. Kort sagt betyder det, at
@@ -254,6 +270,7 @@ gruppen. Formelt formuleret er en gruppe $\grp G$ cyklisk hvis den opfylder
 	\exists\;g\in\grp G\!:\grp G=\braket g=\set{g^n|n\in\mathbb Z}
 	\label{eq:Cyklisk}
 \end{equation}
+\parencite[14]{larsen}
 
 \subsubsection{Kommutatorer og konjugering}
 
