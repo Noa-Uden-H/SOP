@@ -555,7 +555,7 @@ Løsningen af puslespillet opdeles i mindre dele, for at gøre algoritmen så si
 muligt. For at beholde algoritmen så simpel som muligt vil fokus desuden ikke ligge på at
 optimere algoritmen. Først løses de første $n-1$ lag og derefter det sidste lag. Hvis 
 puslespillets størrelse er lige, vil der til sidst tjekkes for, om pariteten er ulige.
-\subsection[Løsning af de første lag]{Første $n-1$ lag}
+\subsection[Løsning af de første rækker]{Første $n-1$ rækker}
 For at løse de første $n-1$ lag kan løses ved at bruge kommutatorer til at indsætte
 felterne på deres korrekte pladser ét ad gangen. Ved at finde koordinaterne for et felt
 på et blandet bræt kan kommutatoren, som flytter feltet til sin korrekte plads, beregnes
@@ -616,14 +616,81 @@ $[\move{L}{x_\mathrm{k},x_\mathrm{k}}{y_{\mathrm{ak}}},\move{V}{y_\mathrm{ak}}{x
 Ved at kombinere disse to algoritmer kan de første $n-1$ lag løses. Efter hvert løst felt
 gentages algoritmen så indtil man når til felt $n^2-n$, hvor algoritmen går videre til næste
 fase af løsningen, som beskrives i næste afsnit.
+
+Et flowchart, som giver et hurtigt overblik over fase 1 ses nedenfor i \cref{fig:fase1}.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{Images/fase1.png}
-	\caption{Flowchart over fase 1 af løsningsalgoritme}
+	\caption{Flowchart over fase 1 af løsningsalgoritme (se større i \cref{AlgF1})}
 	\label{fig:fase1}
 \end{figure}
 
-\subsection{Løsning af sidste lag}
+\subsection{Løsning af sidste række}
+For at løse den sidste række er der to valgmuligheder: Enten skal der findes flere 
+forskellige permutationer, som kan kombineres for at bringe rækken i orden, eller også kan 
+man igen bruge kommutatorer. Ved at konjugere en tidligere fundet kommutator, som er en
+$3$-cykel, kan der opnås en operation, som kun permuterer den nederste række. Alternativt
+kan et felt uden for den sidste række benyttes som en "buffer" et tredje punkt for de
+$3$-cykler, der er blevet brugt til at løse resten af puslespillet.
+
+For $2\le n\le3$ kan den sidste række højest bestå af en $n$-cykel, som jo altså svarer til
+den permutation, et træk udfører, og derfor bliver det nederste lag løst automatisk. For
+$n=4$ kan det sidste lag bestå af en $2$-, $3$- eller $4$-cykel, hvoraf sidstnævnte svarer
+til et enkelt træk. Med et træk på nederste række bliver en transposition da også til en
+$3$-cykel: $(1\;2\;4\;3)(4\;1\;2\;3)=(3\;1\;2\;4)$. For en $5$-cykel kan der kun opstå enten
+$3$- eller $5$-cykler (sidstnævnte svarer igen til et enkelt træk).
+
+For $n>5$ er det ikke længere garanteret, at sidste række består af en $3$-cykel, og
+kommutatoren fra før kan ikke længere genbruges. Derudover vil det være upraktisk at opdele
+rækken algoritmisk i disjunkte cykler, samt at løse cykler af andre længder end 3 ud fra
+$3$-cyklen.
+
+Af disse grunde bruger den endelige løsningsalgoritme metoden med et felt uden for rækken som
+en buffer. Dette er grunden til at fase 1-algoritmen stoppede inden felt $n^2-n$ blev løst i
+stedet for efter. Feltet er oplagt, fordi det er det sidste felt, som løses, og alle felter 
+før derfor er løst.
+
+Til dette trin bruges en kommutator til at indsætte et felt fra bufferen i rækken. Inden da
+bruges den samme kommutator i omvendt rækkefølge til at sætte feltet i bufferen, sås det kan
+indsættes derfra.
+
+For at løse hele rækken bruges en iterativ tilgang i stil med den i fase 1. En tæller $l$
+tæller, hvor mange felter, der er blevet løst. Dette bruges til at beregne afstanden til 
+den korrekte placering langs x-aksen
+\begin{equation}
+	x_\mathrm{afstand}=n-(l+1)
+\end{equation}
+Dette bruges så i kommutatoren, som indsætter feltet på plads $(1+l)$ i rækken
+\begin{equation}
+	[\move Ln1,\move Vn{x_\mathrm{af}}]=\move Ln1\*\move Vn{x_\mathrm{af}}
+	\*\move Ln1'\*\move Vn{x_\mathrm{af}}'
+	\label{eq:LastRowInsert}
+\end{equation}
+For at sætte op til kommutatoren starter algoritmen først med at rykke første felt til første plads
+medmindre den sidder i bufferen. Derefter kører algoritmen på en plads ad gangen, hvor den først
+sætter det ønksede felt op til bufferen, for derefter at bruge kommutatoren i \cref{eq:LastRowInsert}
+til at indsætte feltet på den korrekte plads. Hvis et felt allerede er løst, springes det over, og
+$l$ tælles op.
+
+For at rykke et felt op i bufferen bruges to forskellige kommutatorer: $k_a=[\move Vn1,\move Ln{n-x_\mathrm{ak}-1}]$
+og $k_b=[\move Ln1,\move Vn1']$. De bruges hhv. når det ønksede felt er under bufferen og når feltet
+er et andet sted i rækken.
+
+Den første kommutator $k_a$ er helt simpelt en $3$-cykel mellem bufferen, feltet under
+bufferen og feltet til venstre for det $n-1$, da feltet til højre for er det første felt $n$,
+som derfor allerede er løst.
+
+Den anden kommutator $k_b$ er den samme $3$-cykel, men i stedet for at permutere feltet $n-1$,
+bruger det i stedet den plads, det ønskede felt ligger på $x_\mathrm{aktuel}$. Algoritmen itererer
+over denne fremgangsmåde for hvert felt indtil alle felterne er løst, som vist på \cref{fig:fase2}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{Images/fase2.png}
+	\caption{Flowchart over fase 2 af løsningsalgoritme (se større i \cref{AlgF2}}
+	\label{fig:fase2}
+\end{figure}
+
 
 \subsection{Løsning af ulige paritet på lige brætstørrelser}
 
@@ -664,10 +731,17 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \subsubsection{Algoritme, fase 1}\label{AlgF1}
 \begin{figure}[H]
 	\centering
-	\includegraphics[height=0.95\textheight]{Images/fase1_lodr.png}
+	\includegraphics[angle=90,height=0.95\textheight]{Images/fase1.png}
 \end{figure}
 \newpage
 \subsubsection{Algoritme, fase 2}\label{AlgF2}
+\begin{figure}[H]
+	\centering
+	\includegraphics[angle=90,height=0.85\textheight]{Images/fase22.png}
+	\quad
+	\includegraphics[angle=90,height=0.85\textheight]{Images/fase21.png}%
+\end{figure}
+
 \subsubsection{Algoritme, fase 3}\label{AlgF3}
 
 

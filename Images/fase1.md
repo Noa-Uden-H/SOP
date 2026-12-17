@@ -1,9 +1,11 @@
+```mermaid
 ---
 config:
-    layout: dagre
+    layout: dagre,
+    theme: forest
 ---
-flowchart TD
-    start((Start af fase 1)) -->
+flowchart LR
+    start((Start af fase 1, første rækker)) -->
     for@{shape: notch-pent, label: "Så længe index, 
     i < n^2-n"} --> 
     solved{"`Er felt *i* løst?`"} -- Ja --> for
@@ -11,3 +13,5 @@ flowchart TD
     check_y -- Ja --> konj[Konjugering: Udfør opsætningstræk] --> komm -->
     check_setup{Udført opsætningstræk?} -- Ja --> undo[Omgør opsætningstræk]
     check_setup & undo --> for
+    undo -- Loop slut --> slut((Fase 1 slut))
+```
