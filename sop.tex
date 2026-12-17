@@ -70,8 +70,31 @@ Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at f
 \pagenumbering{arabic}
 % ------------------------- Indledning ------------------------- %
 \section{Indledning}\label{indledning}
+Ernö Rubik opfandt i 1974 et legetøj, som han i 1980 begyndte at sælge i butikker under 
+navnet "Rubik's Cube" (dansk: Rubiks Terning) (Rubiks.com, 2026). Det er et 3-dimentionelt
+kombinationspuslespil, som består af 6 sider med 3x3 felter. Siderne kan drejes og dermed 
+skabe et væld af kombinationer – deraf navnet. Der findes mange forskellige 
+kombinationspuslespil i vidt forskellige udformninger og størrelser. På trods af 
+forskellighederne af disse puslespil bliver de stadig kategoriseret under samme betegnelse.
+
+\textbf{Hvordan kan man beskrive et selvvalgt kombinationspuslespil matematisk mhp. at finde en 
+løsningsalgoritme, der kan implementeres i et computerprogram, og hvor meget af denne 
+teori kan genanvendes?}
+\begin{itemize}
+	\item Redegør for matematisk gruppeteori, herunder egenskaberne af en gruppe, 
+	samt permutationsgrupper, med henblik på løsning af kombinationspuslespil.
+	\item Anvend gruppeteori til at beskrive et selvvalgt kombinationspuslespil
+	\item Udarbejd en løsningsalgoritme til kombinationspuslespillet, som kan 
+	køres af et computerprogram.
+	\item Implementér den udarbejdede algoritme på en digital model af 
+	kombinationspuslespillet.
+	\item Vurdér sammenfaldet af teorien mellem forskellige kombinationspuslespil.
+\end{itemize}
 % ------------------------ Redegørelse  ------------------------ %
 \section{Redegørelse for gruppeteori mhp. løsning af kombinationspuslespil}\label{1}
+I dette afsnit vil der blive redegjort teoretisk for gruppeteori. I det næste afsnit 
+konkretiseres denne teori ved at anvende den på et kombinationspuslespil (Loopover).
+
 En matematisk gruppe er et par bestående af en mængde $\grp G$ og en binær 
 komposition $\*$ på $\grp G$, som kombinerer to elementer i $\grp G$ til 
 et tredje element, som også er i $\grp G$. Kompositionen defineres formelt 
@@ -80,7 +103,7 @@ som
 	\*:(a,b)\in\grp G\x\grp G\to a\* b\in\grp G
 	\label{eq:KompositionDefinition}
 \end{equation}
-Operationen $\*$ defineres altså her som en operation, som fører to 
+Operationen $\*$ defineres altså her som en komposition, som fører to 
 elementer, $a$ og $b$, i krydsproduktet $\grp G\x\grp G$ over i 
 elementet $a\* b$ i mængden $\grp G$. For at en mængde og en komposition 
 kan være en gruppe, skal de overholde tre betingelser:
@@ -129,16 +152,15 @@ matematiker N. H. Abel \parencite[9]{larsen}):
 	\label{eq:Abelsk}
 \end{equation}
 Antallet af elementer i en gruppe, $\grp G$, kaldes gruppens orden og 
-betegnes $|\grp G|$. Hvis en gruppes orden er endelig kan gruppen kaldes 
-\emph{endelig}.
+betegnes $|\grp G|$. Hvis en gruppes orden er endelig, kaldes gruppen \emph{endelig}.
 
-Et elements orden, betegnet $|g|$, er ordenen af den undergruppe, som elementet 
+Et \emph{elements} orden, betegnet $|g|$, er ordenen af den undergruppe, som elementet 
 frembringer (se \ref{FrembrOgCyklGrp}), $\set{a^n|n\in\mathbb Z}$
 \parencite[17-18]{larsen}. I en endelig gruppe må alle elementer have en endelig
-orden, da der jo er en endelig grænse for, hvor mange elementer, der er i gruppen.
-I en endelig gruppe kan et element have en endelig orden, men har det altså ikke 
+orden, da der er en endelig grænse for, hvor mange elementer, der er i gruppen.
+I en ikke endelig gruppe kan et element have en endelig orden, men har det altså ikke 
 nødvendigvis.
-Matematisk kan det formuleres, at et elements orden er det mindste positive
+Matematisk kan det formuleres, at et elements orden $|g|$ er det mindste positive
 heltal $k$, således at
 \begin{equation}
 	g^k=e
@@ -169,8 +191,8 @@ Permutationer har et neutralt element
 	\end{pmatrix}
 	\label{eq:PermNeutral}
 \end{equation}
-Da permutationer sammensættes ved at angivne omflytninger udføres i række
-følge, har en permutation også et inverst element:
+Da permutationer sammensættes ved at angivne omflytninger udføres i rækkefølge, har en 
+permutation også et inverst element, hvor omflytningerne udføres i modsat rækkefølge:
 \begin{equation}
 	\begin{pmatrix}
 		1	&	2	&	3	&	4	&	5\\
@@ -205,7 +227,7 @@ generelt som
 \end{equation}
 Disjunkte cykler kan kommutere, da de ikke påvirker hinanden, og da en 
 cykels orden som gruppeelement er lig dens længde, bliver en permutations 
-orden det mindste fælles multiplum mellem dens disjunkte cykler. 
+orden det mindste fælles multiplum mellem dens disjunkte cyklers orden. 
 Eksempelvis vil permutationen $(1\;3\;2\;5\;4)=(1\;3\;2)(5\;4)$ have en 
 orden på 6, altså operationen skal gentages 6 gange for, at mængden vender 
 tilbage til starttilstanden.
@@ -217,8 +239,8 @@ En cykel af længde $n$ kaldes en $n$-cykel \parencite[30]{joyner}. En
 	(1\;2\;\dots\;n)=(1\;n)(2\;n)\dots((n-1)\;n)
 	\label{eq:OpdelingTransp}
 \end{equation}
-\parencite[31]{larsen}. Da det sidste led her er $(n-1)\;n$ betyder det, at
-en $n$-cykel kan deles op i $n-1$ transpositioner.
+Da den sidste faktor her er $(n-1)\;n$ betyder det, at en $n$-cykel kan deles op i $n-1$
+transpositioner \parencite[31]{larsen}.
 
 \subsubsection{Paritet og fortegn}
 \emph{Pariteten} af et tal er, om det er lige eller ulige. For en 
@@ -247,14 +269,14 @@ med et lige antal transpositioner \parencite[30-31]{joyner}.
 En undergruppe $\grp P$ er en delmængde af en gruppe $\grp G$, som også 
 udgør en gruppe under kompositionen fra $\grp G$ \parencite[11]{larsen}.
 For at være en gruppe skal betingelserne for en gruppe stadig overholdes. 
-For en endelig delmængde $\grp P$ er det nok at den er lukket \cref{eq:Lukkethed},
+For en endelig delmængde $\grp P$ er det nok at den er lukket, jf. \cref{eq:Lukkethed},
 da resten af egenskaberne nedarves fra $\grp G$. Derfor er det nok at en 
 endelig delmængde $\grp P$ i $\grp G$ overholder
 \begin{equation}
 	\forall\;a,b\in\grp P\!:a\* b\in\grp P
 	\label{eq:EndeligUndergruppe}
 \end{equation}
-\parencite[11+12]{larsen}
+\parencite[11-12]{larsen}.
 
 \subsubsection{Frembringere og cykliske grupper} \label{FrembrOgCyklGrp}
 Larsen skriver i "Gruppeteori": \emph{"For et fast valgt $a$ i en gruppe 
@@ -262,7 +284,7 @@ $\grp G$ udgør mængden $\grp A=\set{a^n|n\in\mathbb Z}$ en undergruppe,
 som tillige er abelsk."} \parencite[13]{larsen}. Kort sagt betyder det, at
 mængden som dannes ved at gentage kompositionen på et element $a$, er en 
 undergruppe i $\grp G$. Denne undergruppe kaldes den af $a$ \emph{frembragte}
-undergruppe i $\grp G$ og betegnes $\braket a$.
+undergruppe i $\grp G$, og betegnes $\braket a$, hvor $a$ er frembringeren.
 
 En gruppe kaldes cyklisk, hvis der findes et element som kan frembringe hele
 gruppen. Formelt formuleret er en gruppe $\grp G$ cyklisk hvis den opfylder
@@ -270,7 +292,7 @@ gruppen. Formelt formuleret er en gruppe $\grp G$ cyklisk hvis den opfylder
 	\exists\;g\in\grp G\!:\grp G=\braket g=\set{g^n|n\in\mathbb Z}
 	\label{eq:Cyklisk}
 \end{equation}
-\parencite[14]{larsen}
+\parencite[14]{larsen}.
 
 \subsubsection{Kommutatorer og konjugering}\label{KommOgKonj}
 For to elementer $g,h\in\grp G$ kaldes elementet $[g,h]=g\*h\*g^-\*h^-$ for kommutatoren
@@ -335,11 +357,14 @@ $\sgn(\sigma\tau)=\sgn(\sigma)\cdot\sgn(\tau)$ \parencite[33]{larsen}.
 
 % ------------------------- Anvendelse ------------------------- %
 \section{Anvendelse af gruppeteori på Loopover}\label{2}
+I dette afsnit anvendes teorien for matematiske grupper, som er redegjort for i sidste
+afsnit, på kombinationspuslespillet Loopover.
+
 Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner 
-af kvadrater, som er arrangeret i rækkefølge fra 1-$n^2$, hvor $n$ er 
-sidelængden. Puslespillet rykkes ved at flytte rækker eller kolonner. Når 
-et felt rykkes ud over kanten, kommer det ind igen på den anden side af 
-brættet, som vist på \cref{fig:loopover}.
+af kvadrater, som er arrangeret i rækkefølge fra 1 til $n^2$, hvor $n$ er 
+sidelængden, som vist på \cref{fig:loopover}. Puslespillet rykkes ved at skubbe rækker eller kolonner. Når 
+et felt skubbes ud over kanten, kommer det ind igen på den anden side af 
+brættet.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/loopover.png}
@@ -389,26 +414,30 @@ Opfyldelse af \crefrange{eq:AssociativLov}{eq:Lukkethed} bevises:
 	og derfor er der et inverst element til alle elementer i $\grp L$.
 
 	For at beskrive et træk i Loopover ses der på et eksempel: Øverste 
-	række i et 5$\x$5-puslespil rykkes et felt til højre, således at 
+	række i et 5$\x$5-puslespil skubbes et felt til højre, således at 
 	$1\to2\to3\to4\to5\to1$, hvilket kan skrives som 5-cyklen
 	$(1\;2\;3\;4\;5)$. Det inverse af dette træk må så være
 	$(1\;2\;3\;4\;5)^-=(1\;5\;4\;3\;2)$.
 \end{itemize}
 
 For at kunne anvende gruppeteori direkte på Loopover må det nu bevises, at
-$\grp L_n$ er en undergruppe i $\grp L$ ud fra \cref{eq:EndeligUndergruppe}.
-Pr. definition består $\grp L_n$ kun af lovlige operationer, og derfor kan
-ingen operationer i $\grp L_n$ resultere i en ulovlig position. Altså er
-\cref{eq:EndeligUndergruppe} overholdt. \Crefrange{eq:AssociativLov}{eq:InverstElement}
-nedarves fra $\grp L$ uden problemer, og derfor er $\grp L_n$ en
-undergruppe i $\grp L$.
+$\grp L_n$ er en undergruppe i $\grp L$ ud fra \cref{eq:EndeligUndergruppe}, altså at
+undergruppen opfylder lukkethed. Pr. definition består $\grp L_n$ kun af lovlige
+operationer, og derfor kan ingen operationer i $\grp L_n$ resultere i en ulovlig position.
+Altså er \cref{eq:EndeligUndergruppe} overholdt.
+\Crefrange{eq:AssociativLov}{eq:InverstElement} nedarves fra $\grp L$ uden videre, og
+derfor er $\grp L_n$ en undergruppe i $\grp L$.
 
 \subsection{Paritet i Loopover}
 På et Loopover-bræt af størrelse $n\x n$, er alle træk en $n$-cykel. Det vil 
 også sige, at alle træk har samme paritet. På en ulige brætstørrelse er
 pariteten af alle trækkene lige, da en ulige $n$-cykel vil bestå af et lige antal
 transpositioner og derfor have lige paritet. På en lige brætstørrelse har alle
-træk så en lige længde, hvilket vil sige, at trækkenes paritet er ulige.
+træk så en lige længde, hvilket vil sige, at trækkenes paritet er ulige, jf. \cref{eq:Signum}.
+\begin{align}
+	&n=4:\sgn(\sigma)=-1^{3}=-1\\
+	&n=5:\sgn(\sigma)=-1^{4}=1
+\end{align}
 
 I praksis betyder det, at et Loopover bræt med en ulige sidelængde aldrig vil 
 kunne være i en position, hvor der er et ulige antal af transpositioner, da hvert
@@ -418,7 +447,46 @@ ulige med hvert træk, så i en position med ulige paritet betyder det, at der e
 blevet udført et ulige antal træk fra den løste position. Dette kan udnyttes når
 puslespillet skal løses ved at foretage et enkelt træk for at gøre pariteten lige,
 for derefter at løse puslespillet med et lige antal træk, da dette bevarer den 
-lige paritet. 
+lige paritet.
+
+\subsection{Frembringere i Loopover}
+Frembringerne i $\grp L_n$ er de basistræk, som skal bruges for at frembringe alle mulige
+kombinationer. Der indføres først en notation for trækkene i Loopover, som er inspireret
+af den gængse \emph{Singmaster} Notation, som bruges til de mest almindelige
+kombinationspuslespil \parencites[56]{joyner}{speedsolving}:
+\begin{enumerate}
+	\item Et vandret træk starter med V, mens et lodret træk starter med L.
+	\item Et træk på kolonne/række $n$ skrives som $n$.
+	\item "Længden" af trækket, hvor mange felter kolonnen rykkes, skrives som subskript.
+	\item Retning på trækket markeres med et ' til sidst, hvis trækkets retning er enten
+	opad eller mod venstre.
+\end{enumerate}
+For det tidligere nævnte eksempel, et skub af øverste række på et 5$\x$5 bræt mod højre,
+$(1\;2\;3\;4\;5)$, vil notationen altså være $\mathrm{V1_1}$. Et skub 2 felter opad på
+kolonne 4 er så $\mathrm{L4_2'}$.
+
+De permutationer, som beskriver træk i hver kolonne er indbyrdes disjunkte, hvilket vil
+sige at træk i forskellige kolonner ikke påvirker hinanden. Derfor kan hver kolonne også
+beskrives som en undergruppe $\grp K_{i,n}$ i $\grp L_n$, hvor $i$ er indexet af kolonnen.
+
+Det samme gælder for rækkerne, hvor hver række kan beskrives som en undergruppe $\grp R_{i,n}$ 
+i $\grp L_n$. Alle disse undergrupper er isomorfe med symmetrigruppen $\grp S_n$.
+
+
+
+Operationerner i Loopover kan deles op i lodret og vandret.
+Alle vandrette kommuterer med hinanden, hvilket vil sige at de også konjugerer.
+Ligeledes gælder for de lodrette
+
+\subsection[Orden af Loopover-gruppen]{Orden af $\grp L_n$}
+Ordenen af $\grp L_n$ må så være produktet af ordenen af hver undergruppe:
+\begin{equation}
+	|\grp L_n|=\prod_{i=1}^{i=n}\prod_{i=1}^{i=n}\grp S_n
+\end{equation}
+
+
+
+
 
 % ------------------------ Udarbejdning ------------------------ %
 \section{Udarbejdning af løsningsalgoritme til Loopover}\label{3}
