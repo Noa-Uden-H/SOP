@@ -170,26 +170,12 @@ func _get_buffer() -> Tile:
 	return board.board[board.board_size-2][board.board_size-1]
 
 func _odd_parity(first_tile_number: int):
-	var loop_amount: int = board.board_size
-	if buffer != first_tile_number:
-		loop_amount -= 1
-	for n in range(loop_amount):
+	for i in range(board.board_size):
+		await _move_bottom_row(1)
+		if board.CheckSolved():
+			return
 		await board.Move([false,board.board_size-1,1])
 		await _move_bottom_row(1)
 		await board.Move([false,board.board_size-1,-1])
-		await _move_bottom_row(1)
-	for i in range(board.board_size):
-		await _move_bottom_row(-1)
 		if board.CheckSolved():
-				return
-	for i in range(board.board_size):
-		if _check_tile_number(board.board[board.board_size-1][board.board_size-2], board.board_size**2):
-			await _move_bottom_row(1)
-			await board.Move([false,board.board_size-1,1])
-			await _move_bottom_row(-1)
-			await board.Move([false,board.board_size-1,-1])
-			if board.CheckSolved():
-				return
-	await _move_bottom_row(1)
-	var first_tile_index: int = _find_tile(first_tile_number, board.board)[1]
-	await _move_bottom_row(-first_tile_index)
+			return
