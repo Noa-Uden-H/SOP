@@ -214,12 +214,15 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{day}{6}
       \field{howpublished}{www.jmilne.org/math/}
+      \field{month}{11}
       \field{title}{Group Theory (v4.01)}
       \field{urlday}{14}
       \field{urlmonth}{9}
       \field{urlyear}{2026}
       \field{year}{2025}
+      \field{dateera}{ce}
       \field{urldateera}{ce}
       \field{pages}{139}
       \range{pages}{1}

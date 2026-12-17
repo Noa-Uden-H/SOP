@@ -360,11 +360,12 @@ $\sgn(\sigma\tau)=\sgn(\sigma)\cdot\sgn(\tau)$ \parencite[33]{larsen}.
 I dette afsnit anvendes teorien for matematiske grupper, som er redegjort for i sidste
 afsnit, på kombinationspuslespillet Loopover.
 
-Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner 
-af kvadrater, som er arrangeret i rækkefølge fra 1 til $n^2$, hvor $n$ er 
-sidelængden, som vist på \cref{fig:loopover}. Puslespillet rykkes ved at skubbe rækker eller kolonner. Når 
-et felt skubbes ud over kanten, kommer det ind igen på den anden side af 
-brættet.
+Loopover er et kombinationspuslespil i 2D, som består af rækker og kolonner af kvadrater,
+som er arrangeret i rækkefølge fra 1 til $n^2$, hvor $n$ er sidelængden, som vist på
+\cref{fig:loopover}. Puslespillet rykkes ved at skubbe rækker eller kolonner. Når et felt
+skubbes ud over kanten, kommer det ind igen på den anden side af brættet. Der er nøjagtigt
+en type felter, og da felter "looper" over kanten, svarer brættet i virkeligheden til et
+uendeligt gitter.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/loopover.png}
@@ -487,7 +488,7 @@ Dog kan gruppens frembringere faktisk simplificeres endnu mere ved hjælp af kon
 Et træk i en kolonne konjugeret med et træk i en række overfører kolonneforskydningen til
 en anden kolonne gennem konjugeringen med rækkeforskydningen
 \begin{equation}
-	L_i1^{V_i1}=L_i1\*V_i1\*L_i1'
+	\mathrm{L_i1}^{\mathrm{V_i1}}=\mathrm{L_i1}\*\mathrm{V_i1}\*\mathrm{L_i1}'
 	\label{KonjKolRæk}
 \end{equation}.
 På denne måde kan $\grp L_n$ altså generes ud fra blot et enkelt kolonnetræk og alle 
@@ -495,17 +496,38 @@ rækketræk (eller omvendt). Dog skal alle træk i én af orienteringer være ti
 frembringerne, da en række ellers vil være umulig at rykke ind i. Altså må den mindste
 mængde af frembringere være
 \begin{align}
-	\grp L	&=\braket{\mathrm{L_11},\mathrm{V_11},\mathrm{V_21},\dots,\mathrm{V_n1}}\nonumber\\
+	\grp L_n&=\braket{\mathrm{L_11},\mathrm{V_11},\mathrm{V_21},\dots,\mathrm{V_n1}}\nonumber\\
 			&=\braket{\mathrm{V_11},\mathrm{L_11},\mathrm{L_21},\dots,\mathrm{L_n1}}
 	\label{FrembringereLille}
 \end{align}.
 
+\subsection{Kommutatorer og konjugering}
+Den simpleste kommutator i $\grp L_n$ må være $[\mathrm{V_i1},\mathrm{L_j1}]
+=\mathrm{V_i1}\*\mathrm{L_j1}\*\mathrm{V_i1'}\*\mathrm{L_j1'}$, hvor $1\ge i,j<n$. Dette
+resulterer i en 3-cykel uanset $n$, $i$ og $j$, da disse tre variable kun ændrer, hvor
+trecyklen udføres
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{Images/komm1.png}
+	\caption{$[\mathrm{V_21},\mathrm{L_21}]$ udført på et 5$\x$5 Loopover kombinationspuslespil}
+	\label{fig:komm1}
+\end{figure}
+I \cref{fig:komm1} resulterer det i 3-cyklen $(2\;7\;6)$. Grunden til, at effekten af
+denne kommutator altid er en 3-cykel, uanset hvilken række og kolonne den udføres med,
+er fordi brættet svarer til et uendeligt gitter og kolonnen eller rækken med index $n$
+derfor reelt ligger ved siden af den med index 1.
+
+Som vist i afsnittet ovenfor kan træk i kolonner og rækker konjugere. Generelt set kan
+alle træk eller sekvenser af træk konjugere, så længe konjugeringen indeholder både et 
+træk i en række og en kolonne. Dette vil også sige, at kommutatorer kan konjugere, 
+hvilket vil vise sig praktisk i udviklingen af en løsningsalgoritme.
+
 \subsection[Orden af Loopover-gruppen]{Orden af $\grp L_n$}
+
 Ordenen af $\grp L_n$ må så være produktet af ordenen af hver undergruppe:
 \begin{equation}
 	|\grp L_n|=\prod_{i=1}^{i=n}\prod_{i=1}^{i=n}\grp S_n
 \end{equation}
-
 
 
 

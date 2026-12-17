@@ -228,7 +228,7 @@
 %-------------------------------%
 %---- Bibliografi med LaTeX ----%
 %-------------------------------%
-\usepackage[style=authoryear]{biblatex} % Pakke til bibliografi, en anden er BibTeX
+\usepackage[style=authoryear, dateabbrev=false]{biblatex} % Pakke til bibliografi, en anden er BibTeX
 \usepackage{csquotes}
 \addbibresource{sop.bib}
 \DefineBibliographyStrings{danish}{
@@ -267,7 +267,7 @@
   \iffieldundef{day}
     {}
     {\iffieldundef{howpublished}{}{\addcomma\space}%
-     \printfield{day}\adddot\space\printfield{month}}%
+     \printfield{day}\adddot\space\mkbibmonth{\thefield{month}}}%
   \iffieldundef{url}
     {}
     {\setunit{}\par\nobreak
