@@ -429,7 +429,7 @@ Altså er \cref{eq:EndeligUndergruppe} overholdt.
 \Crefrange{eq:AssociativLov}{eq:InverstElement} nedarves fra $\grp L$ uden videre, og
 derfor er $\grp L_n$ en undergruppe i $\grp L$.
 
-\subsection{Paritet i Loopover}
+\subsection{Paritet i Loopover}\label{sec:ParitetILoop}
 På et Loopover-bræt af størrelse $n\x n$, er alle træk en $n$-cykel. Det vil 
 også sige, at alle træk har samme paritet. På en ulige brætstørrelse er
 pariteten af alle trækkene lige, da en ulige $n$-cykel vil bestå af et lige antal
@@ -463,8 +463,8 @@ kombinationspuslespil \parencites[56]{joyner}{speedsolving}:
 	opad eller mod venstre.
 \end{enumerate}
 For det tidligere nævnte eksempel, et skub af øverste række på et 5$\x$5 bræt mod højre,
-$(1\;2\;3\;4\;5)$, vil notationen altså være $\mathrm{V_11}$. Et skub 2 felter opad på
-kolonne 4 er så $\mathrm{L_42'}$.
+$(1\;2\;3\;4\;5)$, vil notationen altså være $\move V11$. Et skub 2 felter opad på
+kolonne 4 er så $\move L42'$.
 
 De permutationer, som beskriver træk i hver kolonne er indbyrdes disjunkte, hvilket vil
 sige at træk i forskellige kolonner ikke påvirker hinanden. Derfor kan hver kolonne også
@@ -472,38 +472,38 @@ beskrives som en undergruppe $\grp K_{i,n}$ i $\grp L_n$, hvor $i$ er indexet af
 
 Det samme gælder for rækkerne, hvor hver række kan beskrives som en undergruppe $\grp R_{i,n}$ 
 i $\grp L_n$. Alle disse undergrupper er isomorfe med symmetrigruppen $\grp S_n$. Disse
-grupper er også åbenbart cykliske, da et enkelt træk eks. $\mathrm{V_11}$ kan frembringe
+grupper er også åbenbart cykliske, da et enkelt træk eks. $\move V11$ kan frembringe
 hele $\grp R_{1,n}$. Kolonner kommuterer altså indbyrdes, og det samme gør rækker indbyrdes.
 
 Nu findes frembringerne i $\grp L_n$. Da hver undergruppe kan frembringes af et træk i den,
 må disse træk tilsammen altså kunne frembringe hele $\grp L_n$. De inverse træk er ikke
 nødvendige for at frembringe gruppen, da grupperne er cykliske, hvilket vil sige at
-$\mathrm{V_11'}=\mathrm{V_1(n-1)}$.
+$\move V11'=\move V1{(n-1)}$.
 \begin{equation}
-	\grp L_n=\braket{\mathrm{V_11},\mathrm{V_21},\dots,\mathrm{V_n1},
-	\mathrm{L_11},\mathrm{L_21},\dots,\mathrm{V_n1}}
+	\grp L_n=\braket{\move V11,\move V21,\dots,\move Vn1,
+	\move L11,\move L21,\dots,\move Vn1}
 	\label{eq:FrembringereStor}
 \end{equation}
 Dog kan gruppens frembringere faktisk simplificeres endnu mere ved hjælp af konjugering.
 Et træk i en kolonne konjugeret med et træk i en række overfører kolonneforskydningen til
 en anden kolonne gennem konjugeringen med rækkeforskydningen
 \begin{equation}
-	\mathrm{L_i1}^{\mathrm{V_i1}}=\mathrm{L_i1}\*\mathrm{V_i1}\*\mathrm{L_i1}'
+	{\move Li1}^{\move Vi1}=\move Li1\*\move Vi1\*\move Li1'.
 	\label{KonjKolRæk}
-\end{equation}.
+\end{equation}
 På denne måde kan $\grp L_n$ altså generes ud fra blot et enkelt kolonnetræk og alle 
 rækketræk (eller omvendt). Dog skal alle træk i én af orienteringer være tilstede i
 frembringerne, da en række ellers vil være umulig at rykke ind i. Altså må den mindste
 mængde af frembringere være
 \begin{align}
-	\grp L_n&=\braket{\mathrm{L_11},\mathrm{V_11},\mathrm{V_21},\dots,\mathrm{V_n1}}\nonumber\\
-			&=\braket{\mathrm{V_11},\mathrm{L_11},\mathrm{L_21},\dots,\mathrm{L_n1}}
+	\grp L_n&=\braket{\move L11,\move V11,\move V21,\dots,\move Vn1}\nonumber\\
+			&=\braket{\move V11,\move L11,\move L21,\dots,\move Ln1}.
 	\label{FrembringereLille}
-\end{align}.
+\end{align}
 
 \subsection{Kommutatorer og konjugering}
-Den simpleste kommutator i $\grp L_n$ må være $[\mathrm{V_i1},\mathrm{L_j1}]
-=\mathrm{V_i1}\*\mathrm{L_j1}\*\mathrm{V_i1'}\*\mathrm{L_j1'}$, hvor $1\ge i,j<n$. Dette
+Den simpleste kommutator i $\grp L_n$ må være $[\move Vi1,\move Lj1]
+=\move Vi1\*\move Lj1\*\move Vi1'\*\move Lj1'$, hvor $1\le i,j<n$. Dette
 resulterer i en 3-cykel uanset $n$, $i$ og $j$, da disse tre variable kun ændrer, hvor
 trecyklen udføres
 \begin{figure}[H]
@@ -523,17 +523,103 @@ træk i en række og en kolonne. Dette vil også sige, at kommutatorer kan konju
 hvilket vil vise sig praktisk i udviklingen af en løsningsalgoritme.
 
 \subsection[Orden af Loopover-gruppen]{Orden af $\grp L_n$}
+For enhver symmetrigruppe $\grp S_n$ (hvor $n\ge2$) har halvdelen af alle permutationer lige
+paritet, mens den anden halvdel har ulige paritet. Hvis en lige permutation $\sigma$
+sammensættes med en ulige permutation $\tau$ fås en ulige permutation $\sigma\tau$. Hvis
+Sammensættes $\tau$ med en ulige permutation, fås endnu en ulige permutation. For hvert
+element $\sigma$ i mængden af lige permutationer, kan elementet sammensættes med $\tau$,
+så den det ulge element $\sigma\tau$ fremkommer. Det vil sige, at der er lige mange lige
+og ulige permutationer i $\grp S_n$. Da $|\grp S_n|=n!$, må gruppen af lige permutationer
+$\grp A_n$ have ordenen $|\grp A_n|=\frac{n!}{2}$.
 
-Ordenen af $\grp L_n$ må så være produktet af ordenen af hver undergruppe:
+Ud fra dette kan ordenen af $\grp L_n$, $|\grp L_n|$, bestemmes. Som beskrevet i 
+\cref{sec:ParitetILoop} kan et Loopover-bræt hvor $n$ er ulige kun indeholde permutationer
+med en lige paritet. Dvs. at $\grp L_n\simeq\grp A_{n^2}$ når $n$ er ulige (og $n>2$), og
+derfor må det gælde, at 
 \begin{equation}
-	|\grp L_n|=\prod_{i=1}^{i=n}\prod_{i=1}^{i=n}\grp S_n
+	|\grp L_n|=|\grp A_{n^2}|=\frac{(n^2)!}{2};\quad n/2=0
+	\label{eq:OrdUlige}
 \end{equation}
-
-
-
+Når $n$ er lige gælder, at $|\grp L_n|\simeq|\grp S_{n^2}|$, hvilket vil sige at
+\begin{equation}
+	|\grp L_n|\simeq|\grp S_{n^2}|=(n^2)!
+	\label{eq:OrdLige}
+\end{equation}
 
 % ------------------------ Udarbejdning ------------------------ %
 \section{Udarbejdning af løsningsalgoritme til Loopover}\label{3}
+I dette afsnit udarbejdes en generel løsningsalgoritme til Loopover. Algoritmen bør gælde
+for alle størrelser af brættet.
+
+Løsningen af puslespillet opdeles i mindre dele, for at gøre algoritmen så simpel som
+muligt. For at beholde algoritmen så simpel som muligt vil fokus desuden ikke ligge på at
+optimere algoritmen. Først løses de første $n-1$ lag og derefter det sidste lag. Hvis 
+puslespillets størrelse er lige, vil der til sidst tjekkes for, om pariteten er ulige.
+\subsection[Løsning af de første lag]{Første $n-1$ lag}
+For at løse de første $n-1$ lag kan løses ved at bruge kommutatorer til at indsætte
+felterne på deres korrekte pladser ét ad gangen. Ved at finde koordinaterne for et felt
+på et blandet bræt kan kommutatoren, som flytter feltet til sin korrekte plads, beregnes
+ud fra afstanden fra den aktuelle position til den korrekte position:
+\begin{align}
+	x_\mathrm{afstand}&=x_\mathrm{korrekt}-x_\mathrm{aktuel}, \\
+	y_\mathrm{afstand}&=y_\mathrm{korrekt}-y_\mathrm{aktuel}.
+\end{align}
+Kommutatoren, som løser feltet vil så være
+\begin{equation}
+	[\move{L}{x_\mathrm{k}}{y_\mathrm{af}},\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}]=
+	\move{L}{x_\mathrm{k}}{y_\mathrm{af}}\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}
+	\*\move{L}{x_\mathrm{k}}{y\mathrm{af}}'\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}'.
+	\label{eq:IndsætKomm}
+\end{equation}
+For yderligere at forsimple algoritmen løses puslespillet i talrækkefølge for felterne,
+altså øverste venstre hjørne mod nederste højre. Dette tillader også algoritmen at udelade
+det afsluttende $\move{V}{y_\mathrm{aktuel}}{x_\mathrm{afstand}}'$, da række $L_x$ ikke vil
+være løst endnu.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{Images/indsætnorm.png}
+	\caption{Indsætning af felt 8: 1)$\move L31$ 2)$\move V32'$ 3)$\move L31'$}
+	\label{fig:indsætnorm}
+\end{figure}
+Der er et særligt tilfælde, som algoritmen skal tage højde for, nemlig at et felt kan være
+i den række, der arbejdes på, uden at være løst. For at løse dette problem kan den 
+kommutator, som blev beregnet før, konjugeres med et træk, som skubber det aktuelle felt
+ud af den problematiske række. Lad variablen $r=$ antal løste rækker. Afstanden, feltet
+skal rykkes ned $d$ kan så beregnes
+\begin{equation}
+	d=y_\mathrm{aktuel}+r.
+	\label{eq:SetupAfstand}
+\end{equation}
+Dette giver feltet en ny position i y-retningen, så beregningen for $x_\mathrm{afstand}$.
+Ændringen i y-position giver $y_\mathrm{aktuel}=y_\mathrm{aktuel}+d$. Efter denne beregning 
+kan kommutatoren i \cref{eq:IndsætKomm} konjugeres med et træk, som rykker feltet denne 
+afstand lodret
+\begin{equation}
+	[\move{L}{x_\mathrm{k}}{y_{\mathrm{ak}}},\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}]
+	^\move{L}{x_\mathrm{ak}}{d}=
+	\move{L}{x_\mathrm{ak}}{d}\*\left(\move{L}{x_\mathrm{k}}{y_\mathrm{af}}
+	\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}\*\move{L}{x_\mathrm{k}}{y_\mathrm{af}}'
+	\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}'\right)\*\move{L}{x_\mathrm{ak}}{d}'.
+\end{equation}
+Da puslespillet løses fra venstre mod højre kan det sidste $\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}'$
+igen udelades. De to første og to sidste træk kan parvist foretages samtidig, da de er på 
+kolonner, som ikke kommuterer. På den måde kan denne træksekvens både tolkes som en 
+konjugering men også som en kommutator
+$[\move{L}{x_\mathrm{k},x_\mathrm{k}}{y_{\mathrm{ak}}},\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}]$.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{Images/indsætkonj.png}
+	\caption{Indsætning af felt 8: 1)$\move L51$ 2)$\move L31$
+	3)$\move V32'$ 4)$\move L51'$ 5)$\move L31'$}
+	\label{fig:indsætkonj}
+\end{figure}
+Ved at kombinere disse to algoritmer kan de første $n-1$ lag løses. Efter hvert løst felt
+gentages algoritmen så indtil man når til felt $n^2-n$, hvor algoritmen går videre til næste
+fase af løsningen, som beskrives i næste afsnit.
+
+\subsection{Løsning af sidste lag}
+\subsection{Løsning af ulige paritet på lige brætstørrelser}
+
 % ----------------------- Implementering ----------------------- %
 \section{Implementering af den udarbejdede løsningsalgoritme på en digital model}\label{4}
 Godot til visuel fremstilling \\
