@@ -616,8 +616,15 @@ $[\move{L}{x_\mathrm{k},x_\mathrm{k}}{y_{\mathrm{ak}}},\move{V}{y_\mathrm{ak}}{x
 Ved at kombinere disse to algoritmer kan de første $n-1$ lag løses. Efter hvert løst felt
 gentages algoritmen så indtil man når til felt $n^2-n$, hvor algoritmen går videre til næste
 fase af løsningen, som beskrives i næste afsnit.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{Images/fase1.png}
+	\caption{Flowchart over fase 1 af løsningsalgoritme}
+	\label{fig:fase1}
+\end{figure}
 
 \subsection{Løsning af sidste lag}
+
 \subsection{Løsning af ulige paritet på lige brætstørrelser}
 
 % ----------------------- Implementering ----------------------- %
@@ -651,6 +658,17 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \subsubsection{gameboard.gd}\label{gameboard.gd}
 \subsubsection{solver.gd}\label{solver.gd}
 \subsubsection{tile.gd}\label{tile.gd}
+\subsection{Flowcharts}
+\subsubsection{Algoritme, Samlet}\label{AlgSaml}
+\newpage
+\subsubsection{Algoritme, fase 1}\label{AlgF1}
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.95\textheight]{Images/fase1_lodr.png}
+\end{figure}
+\newpage
+\subsubsection{Algoritme, fase 2}\label{AlgF2}
+\subsubsection{Algoritme, fase 3}\label{AlgF3}
 
 
 
