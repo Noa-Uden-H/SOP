@@ -456,8 +456,8 @@ kombinationer. Der indføres først en notation for trækkene i Loopover, som er
 af den gængse \emph{Singmaster} Notation, som bruges til de mest almindelige
 kombinationspuslespil \parencites[56]{joyner}{speedsolving}:
 \begin{enumerate}
-	\item Et vandret træk starter med V, mens et lodret træk starter med L.
-	\item Et træk på kolonne/række $n$ skrives som subskriptet $_n$.
+	\item Et vandret træk betegnes med et "V", mens et lodret træk betegnes med "L".
+	\item Et træk på kolonne/række $n$ skrives foran trækkets orientering.
 	\item "Længden" af trækket, hvor mange felter kolonnen rykkes, skrives blot som tallet.
 	\item Retning på trækket markeres med et ' til sidst, hvis trækkets retning er enten
 	opad eller mod venstre.
@@ -578,7 +578,7 @@ være løst endnu.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/indsætnorm.png}
-	\caption{Indsætning af felt 8: 1)$\move L31$ 2)$\move V32'$ 3)$\move L31'$}
+	\caption{Indsætning af felt 8: 1) $\move L31$ 2) $\move V32'$ 3) $\move L31'$}
 	\label{fig:indsætnorm}
 \end{figure}
 Der er et særligt tilfælde, som algoritmen skal tage højde for, nemlig at et felt kan være
@@ -609,8 +609,8 @@ $[\move{L}{x_\mathrm{k},x_\mathrm{k}}{y_{\mathrm{ak}}},\move{V}{y_\mathrm{ak}}{x
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\linewidth]{Images/indsætkonj.png}
-	\caption{Indsætning af felt 8: 1)$\move L51$ 2)$\move L31$
-	3)$\move V32'$ 4)$\move L51'$ 5)$\move L31'$}
+	\caption{Indsætning af felt 8: 1) $\move L51$ 2) $\move L31$
+	3) $\move V32'$ 4) $\move L51'$ 5) $\move L31'$}
 	\label{fig:indsætkonj}
 \end{figure}
 Ved at kombinere disse to algoritmer kan de første $n-1$ lag løses. Efter hvert løst felt
@@ -672,7 +672,7 @@ sætter det ønksede felt op til bufferen, for derefter at bruge kommutatoren i 
 til at indsætte feltet på den korrekte plads. Hvis et felt allerede er løst, springes det over, og
 $l$ tælles op.
 
-For at rykke et felt op i bufferen bruges to forskellige kommutatorer: $k_a=[\move Vn1,\move Ln{n-x_\mathrm{ak}-1}]$
+For at rykke et felt op i bufferen bruges to forskellige kommutatorer: $k_a=[\move Vn1,\move Ln{(n-x_\mathrm{ak}-1)}]$
 og $k_b=[\move Ln1,\move Vn1']$. De bruges hhv. når det ønksede felt er under bufferen og når feltet
 er et andet sted i rækken.
 
@@ -693,6 +693,37 @@ over denne fremgangsmåde for hvert felt indtil alle felterne er løst, som vist
 
 
 \subsection{Løsning af ulige paritet på lige brætstørrelser}
+Som nævnt i \cref{sec:ParitetILoop}, opstår en ulige paritet kun på Loopover spil, hvor sidelængden
+er lige. Fase 3 af algoritmen nås derfor kun, hvis sidelængden er lige og puslespillet ikke allerede
+er løst efter fase 2 (hvilket kan lade sig gøre, fordi permutationer af lige længde kan frembringe
+både permutationer af lige og ulige paritet, da pariteten skiftes ved hver transposition, jf.
+\cref{eq:Signum}).
+
+Som der også nævnes i \cref{sec:ParitetILoop} må løsningen på en tilstand af ulige paritet være at
+udføre et træk af lige paritet, sådan at pariteten af brættet bliver lige. Derefter skal resten af
+rækken så løses med et lige antal træk.
+
+Efter det er fundet, at puslespillet ikke er blevet løst af fase 2, samt at sigelængden er lige,
+er det nemmeste at starte med at tjekke, om permutationen er en cykel af lige længde, da dette blot
+kan gøres ved at gentage et træk på rækken $\move Vn1$ eller $\move Vn1'$. Er cyklen er gentaget $n$
+gange uden at puslespillet er løst, og rækken altså er vendt tilbage til udgangspunktet, må 
+transpositionen lokaliseres. Er bufferen og feltet under byttet rundt, må den absolutte værdi af 
+forskellen imellem dem være $n$, da der er en række "imellem" dem.
+
+Fase 2 kan kun efterlade bufferen og felt $n$ byttet rundt, da en transposition af felt $n-1$ og $n$
+vil blive flyttet til bufferen og felt $n$ af kommutatoren \cref{eq:LastRowInsert}. Derfor kan
+algoritmen på dette tidspunkt udføre en simpel permutation på brættet, for at det er løst. Først 
+laves et enkelt træk $\move Vn1$, en kommutator $[\move Ln1,\move Vn1]$ uden sidste træk anvendes,
+hvilket i praksis flytter alle felter en plads mod venstre, og dermed løser puslespillet med en
+lige paritet.
+
+Et overblik over algoritmen ses nedenfor i flowchartet på \cref{fig:fase3}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{Images/fase3.png}
+	\caption{Flowchart over fase 3 af løsningsalgoritme (se større i \cref{AlgF3}}
+	\label{fig:fase3}
+\end{figure}
 
 % ----------------------- Implementering ----------------------- %
 \section{Implementering af den udarbejdede løsningsalgoritme på en digital model}\label{4}
@@ -727,14 +758,95 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \subsubsection{tile.gd}\label{tile.gd}
 \subsection{Flowcharts}
 \subsubsection{Algoritme, Samlet}\label{AlgSaml}
+\begin{lstlisting}
+```mermaid
+---
+config:
+    layout: dagre,
+    theme: forest
+---
+flowchart LR
+    start1((Start af fase 1, første rækker)) -->
+    for@{shape: notch-pent, label: "Så længe index, 
+    i < n^2-n"} --> 
+    solved{"`Er felt *i* løst?`"} -- Ja --> for
+    solved -- Nej --> check_y{"`Er *y* < *r*`"} -- Nej --> komm[Indsæt felt med kommutator]
+    check_y -- Ja --> konj[Konjugering: Udfør opsætningstræk] --> komm -->
+    check_setup{Udført opsætningstræk?} -- Ja --> undo[Omgør opsætningstræk]
+    check_setup & undo --> for
+    undo -- Loop slut --> slut1((Fase 1 slut, til fase 2))
+
+    start2((Start fase 2, sidste række)) --> check_first{"`Er rækkens første felt på bufferpladsen?`"}
+    -- Nej --> rykførste["`Ryk første felt til første plads i rækken`"] --> loop@{shape: notch-pent, label: "For index fra første til næstsidste felt i rækken"} --> løstf2{Er feltet løst?} -- Nej --> indsæt[Indsæt]
+    check_first -- Ja --> loop
+    løstf2 -- Ja --> loop
+    indsæt --> tile{Er feltet på bufferen?} -- Ja --> Indsæt[Indsæt felt med kommutator]
+    tile -- Nej --> bottomrow{Er feltet under bufferen?} -- Ja --> under[Brug kommutator til at rykke felt til buffer]
+    bottomrow -- Nej --> nej[Brug kommutator til at rykke felt til buffer]
+    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> loop
+    loopslut --> slut2((Fase 2 slut, til fase 3))
+
+    start3((Start af fase 3)) --> løst{Er brættet løst?} --Ja--> slut3((Slut på program))
+    løst -- Nej --> størrelse{Har brættet ulige sidelængde?} --Ja--> checkmove@{shape: notch-pent, label: "Gentag nV1 4 gange"}
+    checkmove --> løst1{Er brættet løst?} --Ja--> slut3
+    løst1 --Nej--> parity["`Udfør vN1 og løs rækken med algoritme`"] --> løst
+    størrelse --Nej--> fase2[Gentag fase 2]
+```
+\end{lstlisting}
+\begin{figure}[H]
+	\centering
+	\includegraphics[angle=90,height=0.95\textheight]{Images/algoritme.png}
+\end{figure}
 \newpage
 \subsubsection{Algoritme, fase 1}\label{AlgF1}
 \begin{figure}[H]
 	\centering
-	\includegraphics[angle=90,height=0.95\textheight]{Images/fase1.png}
+	\begin{minipage}[c]{0.6\textwidth}
+		\begin{lstlisting}
+```mermaid
+---
+config:
+    layout: dagre,
+    theme: forest
+---
+flowchart LR
+    start((Start af fase 1, første rækker)) -->
+    for@{shape: notch-pent, label: "Så længe index, 
+    i < n^2-n"} --> 
+    solved{"`Er felt *i* løst?`"} -- Ja --> for
+    solved -- Nej --> check_y{"`Er *y* < *r*`"} -- Nej --> komm[Indsæt felt med kommutator]
+    check_y -- Ja --> konj[Konjugering: Udfør opsætningstræk] --> komm -->
+    check_setup{Udført opsætningstræk?} -- Ja --> undo[Omgør opsætningstræk]
+    check_setup & undo --> for
+    undo -- Loop slut --> slut((Fase 1 slut))
+```
+		\end{lstlisting}
+	\end{minipage}
+	\begin{minipage}[c]{0.35\textwidth}
+		\includegraphics[angle=90,height=0.95\textheight]{Images/fase1.png}
+	\end{minipage}
 \end{figure}
 \newpage
 \subsubsection{Algoritme, fase 2}\label{AlgF2}
+\begin{lstlisting}
+```mermaid
+---
+config:
+    layout: dagre,
+    theme: forest
+---
+flowchart LR
+    start((Start fase 2, sidste række)) --> check_first{"`Er rækkens første felt på bufferpladsen?`"}
+    -- Nej --> rykførste["`Ryk første felt til første plads i rækken`"] --> loop@{shape: notch-pent, label: "For index fra første til næstsidste felt i rækken"} --> løst{Er feltet løst?} -- Nej --> indsæt[Indsæt]
+    check_first -- Ja --> loop
+    løst -- Ja --> loop
+    indsæt --> tile{Er feltet på bufferen?} -- Ja --> Indsæt[Indsæt felt med kommutator]
+    tile -- Nej --> bottomrow{Er feltet under bufferen?} -- Ja --> under[Brug kommutator til at rykke felt til buffer]
+    bottomrow -- Nej --> nej[Brug kommutator til at rykke felt til buffer]
+    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> Loop
+    loopslut --> slut((Fase 2)) 
+```
+\end{lstlisting}
 \begin{figure}[H]
 	\centering
 	\includegraphics[angle=90,height=0.85\textheight]{Images/fase22.png}
@@ -743,7 +855,30 @@ Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og é
 \end{figure}
 
 \subsubsection{Algoritme, fase 3}\label{AlgF3}
-
+\begin{figure}[H]
+	\centering
+	\begin{minipage}[c]{0.55\textwidth}
+		\begin{lstlisting}
+```mermaid
+---
+config:
+	layout: dagre
+	theme: forest
+---
+flowchart LR
+	start3((Start af fase 3)) --> løst{Er brættet løst?} --Ja--> slut3((Slut på program))
+	løst -- Nej --> størrelse{Har brættet ulige sidelængde?} --Ja--> checkmove@{shape: notch-pent, label: "Gentag nV1 4 gange"}
+	checkmove --> løst1{Er brættet løst?} --Ja--> slut3
+	løst1 --Nej--> parity["`Udfør vN1 og løs rækken med algoritme`"] --> løst
+	størrelse --Nej--> fase2[Gentag fase 2]
+```
+		\end{lstlisting}
+	\end{minipage}%
+	\hfill%
+	\begin{minipage}[c]{0.4\textwidth}
+		\includegraphics[angle=90,height=0.95\textheight]{Images/fase3.png}
+	\end{minipage}
+\end{figure}
 
 
 \end{document}

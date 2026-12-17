@@ -12,8 +12,8 @@ flowchart LR
     indsæt --> tile{Er feltet på bufferen?} -- Ja --> Indsæt[Indsæt felt med kommutator]
     tile -- Nej --> bottomrow{Er feltet under bufferen?} -- Ja --> under[Brug kommutator til at rykke felt til buffer]
     bottomrow -- Nej --> nej[Brug kommutator til at rykke felt til buffer]
-    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> Loop
-    loopslut --> slut((Fase 2))
+    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> loop
+    loopslut --> slut((Slut fase 2))
 
     
 ```
