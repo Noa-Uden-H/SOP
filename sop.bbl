@@ -19,118 +19,38 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global/global}
-    \entry{alderson}{misc}{}{}
+    \entry{godot}{misc}{}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=37754032a937780fe96b494b1172c58d}{%
-           family={Alderson},
-           familyi={A\bibinitperiod},
-           given={Jonathan},
-           giveni={J\bibinitperiod},
-           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fa1fee89adeebccb4e5d3d6ffefc19d3}{%
+           family={{Godot Project}},
+           familyi={G\bibinitperiod}}}%
       }
-      \strng{namehash}{37754032a937780fe96b494b1172c58d}
-      \strng{fullhash}{37754032a937780fe96b494b1172c58d}
-      \strng{fullhashraw}{37754032a937780fe96b494b1172c58d}
-      \strng{bibnamehash}{37754032a937780fe96b494b1172c58d}
-      \strng{authorbibnamehash}{37754032a937780fe96b494b1172c58d}
-      \strng{authornamehash}{37754032a937780fe96b494b1172c58d}
-      \strng{authorfullhash}{37754032a937780fe96b494b1172c58d}
-      \strng{authorfullhashraw}{37754032a937780fe96b494b1172c58d}
-      \field{sortinit}{A}
-      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \strng{namehash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{fullhash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{fullhashraw}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{bibnamehash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{authorbibnamehash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{authornamehash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{authorfullhash}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \strng{authorfullhashraw}{fa1fee89adeebccb4e5d3d6ffefc19d3}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{day}{13}
-      \field{howpublished}{github.com}
-      \field{month}{10}
-      \field{title}{LoopOver}
-      \field{urlday}{14}
-      \field{urlmonth}{9}
+      \field{howpublished}{godotengine.org}
+      \field{title}{Your free, open‑source game engine.}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
-      \field{year}{2019}
-      \field{dateera}{ce}
+      \field{year}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://github.com/JonathanAlderson/LoopOver
+      \verb https://godotengine.org/
       \endverb
       \verb{url}
-      \verb https://github.com/JonathanAlderson/LoopOver
-      \endverb
-    \endentry
-    \entry{brilliant}{misc}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=6aab6bb2cd13281b7f9c385e228ed70f}{%
-           family={Brilliant},
-           familyi={B\bibinitperiod}}}%
-      }
-      \strng{namehash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{fullhash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{fullhashraw}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{bibnamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{authorbibnamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{authornamehash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{authorfullhash}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \strng{authorfullhashraw}{6aab6bb2cd13281b7f9c385e228ed70f}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{brilliant.org}
-      \field{title}{Group Theory}
-      \field{urlday}{14}
-      \field{urlmonth}{9}
-      \field{urlyear}{2026}
-      \field{year}{i.å.}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://brilliant.org/wiki/group-theory-introduction/
-      \endverb
-      \verb{url}
-      \verb https://brilliant.org/wiki/group-theory-introduction/
-      \endverb
-    \endentry
-    \entry{huang}{misc}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=0b0f8f768973bc77634883d921e47918}{%
-           family={Huang},
-           familyi={H\bibinitperiod},
-           given={Cary},
-           giveni={C\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{0b0f8f768973bc77634883d921e47918}
-      \strng{fullhash}{0b0f8f768973bc77634883d921e47918}
-      \strng{fullhashraw}{0b0f8f768973bc77634883d921e47918}
-      \strng{bibnamehash}{0b0f8f768973bc77634883d921e47918}
-      \strng{authorbibnamehash}{0b0f8f768973bc77634883d921e47918}
-      \strng{authornamehash}{0b0f8f768973bc77634883d921e47918}
-      \strng{authorfullhash}{0b0f8f768973bc77634883d921e47918}
-      \strng{authorfullhashraw}{0b0f8f768973bc77634883d921e47918}
-      \field{sortinit}{H}
-      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{day}{21}
-      \field{howpublished}{openprocessing.org}
-      \field{month}{8}
-      \field{title}{Loopover v1.2}
-      \field{urlday}{14}
-      \field{urlmonth}{9}
-      \field{urlyear}{2026}
-      \field{year}{2018}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://openprocessing.org/@carykh/580366
-      \endverb
-      \verb{url}
-      \verb https://openprocessing.org/@carykh/580366
+      \verb https://godotengine.org/
       \endverb
     \endentry
     \entry{joyner}{book}{}{}

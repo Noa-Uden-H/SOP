@@ -600,6 +600,7 @@ afstand lodret
 	\move{L}{x_\mathrm{ak}}{d}\*\left(\move{L}{x_\mathrm{k}}{y_\mathrm{af}}
 	\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}\*\move{L}{x_\mathrm{k}}{y_\mathrm{af}}'
 	\*\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}'\right)\*\move{L}{x_\mathrm{ak}}{d}'.
+	\label{eq:IndsætKonj}
 \end{equation}
 Da puslespillet løses fra venstre mod højre kan det sidste $\move{V}{y_\mathrm{ak}}{x_\mathrm{af}}'$
 igen udelades. De to første og to sidste træk kan parvist foretages samtidig, da de er på 
@@ -621,11 +622,12 @@ Et flowchart, som giver et hurtigt overblik over fase 1 ses nedenfor i \cref{fig
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{Images/fase1.png}
-	\caption{Flowchart over fase 1 af løsningsalgoritme (se større i \cref{AlgF1})}
+	\caption{Flowchart over fase 1 af løsningsalgoritme (se større i \textit{bilag \ref{AlgF1}}). Alle flowcharts er skrevet
+	i mermaid.js, og kildekoden ligger sammen med de større billeder i \textit{bilag\ref{AlgSaml}{AlgF3}}}
 	\label{fig:fase1}
 \end{figure}
 
-\subsection{Løsning af sidste række}
+\subsection{Løsning af sidste række}\label{3_lastrow}
 For at løse den sidste række er der to valgmuligheder: Enten skal der findes flere 
 forskellige permutationer, som kan kombineres for at bringe rækken i orden, eller også kan 
 man igen bruge kommutatorer. Ved at konjugere en tidligere fundet kommutator, som er en
@@ -687,12 +689,12 @@ over denne fremgangsmåde for hvert felt indtil alle felterne er løst, som vist
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{Images/fase2.png}
-	\caption{Flowchart over fase 2 af løsningsalgoritme (se større i \cref{AlgF2}}
+	\caption{Flowchart over fase 2 af løsningsalgoritme (se større i \textit{bilag \ref{AlgF2}})}
 	\label{fig:fase2}
 \end{figure}
 
 
-\subsection{Løsning af ulige paritet på lige brætstørrelser}
+\subsection{Løsning af ulige paritet på lige brætstørrelser}\label{3_parity}
 Som nævnt i \cref{sec:ParitetILoop}, opstår en ulige paritet kun på Loopover spil, hvor sidelængden
 er lige. Fase 3 af algoritmen nås derfor kun, hvis sidelængden er lige og puslespillet ikke allerede
 er løst efter fase 2 (hvilket kan lade sig gøre, fordi permutationer af lige længde kan frembringe
@@ -721,41 +723,225 @@ Et overblik over algoritmen ses nedenfor i flowchartet på \cref{fig:fase3}
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{Images/fase3.png}
-	\caption{Flowchart over fase 3 af løsningsalgoritme (se større i \cref{AlgF3}}
+	\caption{Flowchart over fase 3 af løsningsalgoritme (se større i \textit{bilag \ref{AlgF3}}}
 	\label{fig:fase3}
+\end{figure}
+
+Den samlede algoritme er beskrevet i flowchartet i \cref{fig:SamletAlg}.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{Images/algoritme.png}
+	\caption{Samlet flowchart over den udviklede løsningsalgoritme (se større i \textit{bilag \ref{AlgSaml}}}
+	\label{fig:SamletAlg}
 \end{figure}
 
 % ----------------------- Implementering ----------------------- %
 \section{Implementering af den udarbejdede løsningsalgoritme på en digital model}\label{4}
-Godot til visuel fremstilling \\
-Bevægelse af rækker sker som: ryk element i HBox -> opdater række i `board`. \\
-Bevægelse af kolonner sker som: kopier elementer fra rækker til én array -> ryk elementer i array -> indsæt ny array i HBoxes og `board` \\
-Eventuelt simplificer ved at lave en funktion som rykker rækker i `board` og én, som opdaterer UI (er det hurtigere?)
+I dette afsnit implementeres løsningsalgortimen, som blev udviklet i sidste afsnit. Den implementeres på en
+digital model, som er bygget i Godot 4.7.2, en open-source spilmotor (engelsk: "game engine"), et program
+som er lavet til et bygge spil og andre visuelle produkter \parencite{godot}. I Godot er et program opbygget
+af "nodes", byggeklodser som kan samles til et spil. Man kan både bruge de indbyggede nodes, samt lave sine
+egne. Selve elementerne i spillet bliver indlæst i scenetræet, som holder styr på alle objekter i spillet, og
+organiserer dem. Koden i Godot skrives i GDscript, et Python-lignende sprog, som er bygget i C++ (ibid.).
+
+Implementeringen af løsningsalgoritmen kræver først en digital model af Loopover. Den er opbygget af 2 scener:
+\lstinline{main.tscn} og \lstinline{gameboard.tscn} (kode i \textit{bilag \ref{main_tscn} og \ref{gameboard_tscn}}).
+\lstinline{Main.tscn} er hovedscenen og er stamnoden i scenetræet (engelsk: "root node"). Det er også her
+størrelsen af brættet vælges. Brugergrænsefladen initialiseres igennem et
+\lstinline{for}-loop, som sætter et gitter op af knapper rundt om selve spilbrættet, som er en instans af
+\lstinline{gameboard.tscn}. Knapperne er så forbundet til funktionen \lstinline{Move()} i
+\lstinline{game_board.gd} (den kode, som er knyttet til scenen), som rykker hhv. kolonner og rækker på brættet.
+
+\subsection{Digital model af Loopover}
+Selve spilbrættet består af \lstinline{gameboard.tscn}, den tilhørende kode \lstinline{game_board.gd}, og så
+klassen \lstinline{Tile} (\textit{bilag \ref{tile_gd}}). \lstinline{Tile}-objekterne er selve felterne på
+brættet, og består af et farvet rektangel og en tekstboks, hvor feltets nummer står. Farve og nummer er gemt
+i variable i de enkelte instanser af klassen. I \lstinline{game_board.gd} (i funktionen \lstinline{initialize_board})
+initialiseres $n*n$ tiles, som opstilles i rækker og kolonner i \lstinline{gameboard.tscn}. Et simpelt
+dobbelt \lstinline{for}-loop initialiserer variablen, som gemmer spilbrættets position \lstinline{board}, 
+samtidig med at Tiles bliver placeret på deres pladser.
+\lstinline{Move()} er bygget til at tage et array med 3 elementer som argument:
+\lstinline{[horisontal: bool, index: int, amount: int]}. På denne måde er notationen så tæt på den benyttede
+notation i resten af opgaven. Det neutrale element her er så \lstinline{[false, 1, 0]}.
+\begin{lstlisting}
+func Move(move_array: Array = [false, 0, 0]) -> void:
+	var horisontal: bool = move_array[0]
+	var index: int = move_array[1]
+	var amount: int = move_array[2]
+	if index >= board_size:
+		return
+	
+	if horisontal:
+		var temp_row = _cycle_arr(board[index], amount)
+		board[index] = temp_row.duplicate_deep()
+	else:
+		var temp_col: Array = []
+		for row in board:
+			temp_col.append(row[index])
+			row.remove_at(index)
+		temp_col = _cycle_arr(temp_col, amount)
+		for i in range(board_size):
+			board[i].insert(index,temp_col[i])
+	update_board()
+	move_count += abs(amount)
+	await get_tree().process_frame
+\end{lstlisting}
+For at foretage et træk, kalder \lstinline{Move()}-funktionen en anden funktion \lstinline{_cycle_arr}
+(kort for "cycle array"). Denne funktion tager et array som argument, og returnerer den flyttede array
+\begin{lstlisting}
+func _cycle_arr(arr: Array, amount: int) -> Array:
+	var new_arr: Array = []
+	for i in range(len(arr)):
+		new_arr.append(arr[(i-amount)%board_size]) # arr at index i-amount is appended to new_arr
+	return new_arr
+\end{lstlisting}
+Elementerne i denne nye array bliver så sat ind \lstinline{board}. Efter \lstinline{move_count} er blevet
+talt op, kaldes så til sidst funktionen \lstinline{update_board}, som viser opdateringerne i \lstinline{board}
+visuelt på spilbrættet med to indlejrede \lstinline{for}-loops, som hhv. fjerner hver \lstinline{Tile} fra
+scenetræet og tilføjer den igen på sin nye plads.
+
+For at blande brættet kaldes funktionen \lstinline{GenerateScramble()}, som returnerer et array bestående af 
+de førnævnte Move-arrays, som \lstinline{Move()} bruger. På den måde kan en knap kalde funktionen, og derefter
+afvikle trækkene ved at iterere igennem det returnerede array og afvikle trækkene. \lstinline{GenerateScramble()}
+genererer i sekvens et træk for hver række og derefter kolonne. Dette gentages et antal gange, som kan
+bestemmes ved at give et heltalligt argument.
+\begin{lstlisting}
+func GenerateScramble(scramble_length: int) -> Array[Array]:
+	var scramble: Array[Array] = []
+	var horisontal: bool = true
+	for i in range(scramble_length):
+		for index in range(board_size):
+			var move: Array = []
+			var amount: int = randi_range(-board_size+1,board_size-1)
+			move = [horisontal, index, amount]
+			scramble.append(move)
+		horisontal = not horisontal
+	return scramble
+\end{lstlisting}
+Det ses, at denne generation af blandinger er baseret på en større mængde af frembringere (\cref{eq:FrembringereStor})
+end den mindst mulige. Dette valg er træffet, da algoritmen for at blande Loopover tilfredsstillende med den
+større mængde af frembringere er simplere og kortere, end algoritmen med den mindre mængde frembringere,
+som benytter konjugering.
+
+\subsection{Implementering af løsningsalgoritme}
+For at implementere selve løsningsalgoritmen i den digitale model tilføjes en ny scene \lstinline{solver.tscn}
+med et tilhørende script \lstinline{solve.gd}. Dette scene indeholder kun to knapper, en til at blande og en
+til at løse puslespillet.
+Selve algoritmen fra \cref{3} er implementeret i funktionen \lstinline{_Solve()} samt underfunktionerne
+\lstinline{_last_row()} og \lstinline{_odd_parity()}. \lstinline{_Solve()} indeholder den overordnede logik 
+for algoritmen
+\begin{lstlisting}
+func _Solve() -> void:
+	board.move_count = 0
+	if board.board == solution:
+		return
+	for i in range(1,board.board_size**2):
+		var next_target = _find_tile(i, solution)
+		current_target_y = next_target[0]
+		current_target_x = next_target[1]
+		if i == board.board_size**2-board.board_size:
+			await _last_row(i+1)
+			# Update movecount after solve
+			$VBoxContainer/MoveCount.text = str(board.move_count)
+			$VBoxContainer/MoveCount.show()
+			board.move_count = 0
+			return
+		
+		await _insert_tile(i)
+		if i % board.board_size == 0:
+			lowest_solved_rows += 1
+\end{lstlisting}
+Funktionen returnerer med det samme, hvis brættet allerede er løst. Derefter itererer den igennem alle
+felter, som beskrevet i fase 1. Først findes det næste felt, som skal indsættes. Hvis ikke funktionen er nået
+til $i=n^2-n$ kaldes \lstinline{_insert_tile()}, som løser et felt ud fra metoden beskrevet i fase i. Til
+sidst i hver iteration lægges der 1 til antallet af løste rækker, hvis en hel række er blevet løst.
+\newpage
+\begin{lstlisting}
+func _insert_tile(number: int) -> void:
+	var current_tile_pos = _find_tile(number, board.board)
+	if current_tile_pos == []:
+		return
+	current_tile_y = current_tile_pos[0]
+	current_tile_x = current_tile_pos[1]
+	
+	if _check_current_tile_solved():
+		return
+	
+	await _setup_tile()
+	
+	var distance_x: int = current_target_x - current_tile_x
+	var distance_y: int = current_target_y - current_tile_y
+	# Indsæt med kommutator
+	await board.Move([false, current_target_x, -distance_y])
+	await board.Move([true, current_tile_y, distance_x])
+	await board.Move([false, current_target_x, distance_y])
+	await board.Move(undo_setup_move) # Som udgangspunkt den neutrale operation
+	undo_setup_move = neutral_move
+\end{lstlisting}
+Funktionen \lstinline{_insert_tile()} følger algoritmen, som den er beskrevet. \lstinline{_setup_tile()} er
+konjugeringsfunktionen, som udfører operationen beskrevet i \cref{eq:IndsætKonj}.
+Når $i=n^2-n$, altså funktionen når til bufferen, køres funktionen \lstinline{_last_row}, som udfører fase
+2. Den følger igen trin for trin algoritmen, som beskrevet i \cref{3_lastrow}. Det centrale i funktionen er
+\begin{lstlisting}
+	for i in range(first_tile_number, board.board_size**2):
+		if i == int(str(board.board[first_tile_y][(i%board.board_size)-1])): # Er feltet løst?
+			solved_last_row += 1
+			continue
+		await _last_row_insert(i)
+		buffer = _update_buffer()
+		solved_last_row += 1
+\end{lstlisting}
+Er sidelængden ulige og pariteten også ulige, kører denne del af funktionen:
+\begin{lstlisting}
+if abs(last_slot - buffer) == board.board_size:
+		_odd_parity(first_tile_number)
+		if board.CheckSolved():
+			return
+\end{lstlisting}
+Funktionen \lstinline{_odd_parity()} afspejler den beskrevne funktion i \cref{3_parity} for at løse en ulige
+paritet på sidste række
+\begin{lstlisting}
+func _odd_parity(first_tile_number: int):
+	for i in range(board.board_size):
+		await _move_bottom_row(1)
+		if board.CheckSolved():
+			return
+		await board.Move([false,board.board_size-1,1])
+		await _move_bottom_row(1)
+		await board.Move([false,board.board_size-1,-1])
+		if board.CheckSolved():
+			return
+\end{lstlisting}
+Der tjekkes to gange i løbet af funktionen, om brættet er løst, da brættet både kan være løst efter første
+$\move Vn1$ og efter det sidste $\move Ln1'$.
+\subsection{Resulater}
+Programmet er testet med $n$
+
 % ------------------------- Vurdering  ------------------------- %
 \section{Vurdering af sammenfaldet af teorien mellem forskellige kombinationspuslespil}\label{5}
 % ------------------------- Konklusion ------------------------- %
 \section{Konklusion}\label{konklusion}
-\parencite{alderson}, \parencite{brilliant}, \parencite{huang}, \parencite{joyner}
+
 \newpage
 % ----------------------------------------- %
 % ------------ Litteraturliste ------------ %
 % ----------------------------------------- %
 \section{Litteraturliste}
-\printbibliography
-
+\printbibliography[heading=none]
+\newpage
 % -------------------------------------------------------------- %
 % --------------------------- Bilag  --------------------------- %
 % -------------------------------------------------------------- %
 \section{Bilag}
 \subsection{Godot scener}\label{scener}
-\subsubsection{main.tscn}\label{main.tscn}
-\subsubsection{gameboard.tscn}\label{gameboard.tscn}
-\subsubsection{solver.tscn}\label{solver.tscn}
+\subsubsection{main.tscn}\label{main_tscn}
+\subsubsection{gameboard.tscn}\label{gameboard_tscn}
+\subsubsection{solver.tscn}\label{solver_tscn}
 \subsection{Godot kode}\label{kode}
-\subsubsection{main.gd}\label{main.gd}
-\subsubsection{gameboard.gd}\label{gameboard.gd}
-\subsubsection{solver.gd}\label{solver.gd}
-\subsubsection{tile.gd}\label{tile.gd}
+\subsubsection{main.gd}\label{main_gd}
+\subsubsection{gameboard.gd}\label{gameboard_gd}
+\subsubsection{solver.gd}\label{solver_gd}
+\subsubsection{tile.gd}\label{tile_gd}
 \subsection{Flowcharts}
 \subsubsection{Algoritme, Samlet}\label{AlgSaml}
 \begin{lstlisting}
@@ -797,7 +983,7 @@ flowchart LR
 	\centering
 	\includegraphics[angle=90,height=0.95\textheight]{Images/algoritme.png}
 \end{figure}
-\newpage
+
 \subsubsection{Algoritme, fase 1}\label{AlgF1}
 \begin{figure}[H]
 	\centering
@@ -826,7 +1012,6 @@ flowchart LR
 		\includegraphics[angle=90,height=0.95\textheight]{Images/fase1.png}
 	\end{minipage}
 \end{figure}
-\newpage
 \subsubsection{Algoritme, fase 2}\label{AlgF2}
 \begin{lstlisting}
 ```mermaid
@@ -843,8 +1028,8 @@ flowchart LR
     indsæt --> tile{Er feltet på bufferen?} -- Ja --> Indsæt[Indsæt felt med kommutator]
     tile -- Nej --> bottomrow{Er feltet under bufferen?} -- Ja --> under[Brug kommutator til at rykke felt til buffer]
     bottomrow -- Nej --> nej[Brug kommutator til at rykke felt til buffer]
-    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> Loop
-    loopslut --> slut((Fase 2)) 
+    under & nej --> Indsæt --> inc["`Tæl *l* +1`"] --> loopslut{Er loop slut?} -- Nej --> loop
+    loopslut --> slut((Slut fase 2)) 
 ```
 \end{lstlisting}
 \begin{figure}[H]
@@ -862,15 +1047,16 @@ flowchart LR
 ```mermaid
 ---
 config:
-	layout: dagre
-	theme: forest
+    layout: dagre
+    theme: forest
 ---
 flowchart LR
-	start3((Start af fase 3)) --> løst{Er brættet løst?} --Ja--> slut3((Slut på program))
-	løst -- Nej --> størrelse{Har brættet ulige sidelængde?} --Ja--> checkmove@{shape: notch-pent, label: "Gentag nV1 4 gange"}
-	checkmove --> løst1{Er brættet løst?} --Ja--> slut3
-	løst1 --Nej--> parity["`Udfør vN1 og løs rækken med algoritme`"] --> løst
-	størrelse --Nej--> fase2[Gentag fase 2]
+    start3((Start af fase 3)) --> løst{Er brættet løst?} --Ja--> slut3((Slut på program))
+    løst -- Nej --> størrelse{Har brættet ulige sidelængde?} --Ja--> checkmove@{shape: notch-pent, label: "Gentag nV1 4 gange"}
+    checkmove --> løst1{Er brættet løst?} --Ja--> slut3
+    løst1 --Nej--> parity["`Udfør vN1 og løs rækken med algoritme`"] --> løst
+    størrelse --Nej--> fase2[Gentag fase 2]
+
 ```
 		\end{lstlisting}
 	\end{minipage}%

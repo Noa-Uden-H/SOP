@@ -98,7 +98,7 @@ func Move(move_array: Array = [false, 0, 0]) -> void:
 func _cycle_arr(arr: Array, amount: int) -> Array:
 	var new_arr: Array = []
 	for i in range(len(arr)):
-		new_arr.append(arr[(i-amount)%board_size])
+		new_arr.append(arr[(i-amount)%board_size]) # arr at index i-amount is appended to new_arr 
 	return new_arr
 
 

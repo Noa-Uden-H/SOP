@@ -280,6 +280,13 @@
 
 \renewcommand*{\finentrypunct}{}
 
+\defbibheading{numberedsubbib}[\tablename]{%
+  \subsection{#1}}
+
+\defbibheading{numberedsubbibintoc}[\tablename]{%
+  \subsection{#1}%
+  \addcontentsline{toc}{subsection}{#1}}
+
 %\usepackage[nottoc,notlof,notlot,numbib]{tocbibind} % Tilbøj bibliografi til TOC
 %\bibliographystyle{dk-apali} % Bibliografi format
 %\setlength{\bibsep}{0.3cm} % Længde mellem entries
@@ -321,6 +328,7 @@
 \definecolor{backcolour}{rgb}{0.95,0.95,0.92}
 
 \lstdefinestyle{mystyle}{
+    language=python,
     backgroundcolor=\color{backcolour},
     commentstyle=\color{codegreen},
     keywordstyle=\color{blue},
