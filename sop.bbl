@@ -153,6 +153,40 @@
       \verb https://www.jmilne.org/math/CourseNotes/GT.pdf
       \endverb
     \endentry
+    \entry{rubiks}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2766161b51b96e5e74d265afb8a69293}{%
+           family={{Rubiks.com}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{fullhash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{fullhashraw}{2766161b51b96e5e74d265afb8a69293}
+      \strng{bibnamehash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{authorbibnamehash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{authornamehash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{authorfullhash}{2766161b51b96e5e74d265afb8a69293}
+      \strng{authorfullhashraw}{2766161b51b96e5e74d265afb8a69293}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{rubiks.com}
+      \field{title}{History}
+      \field{urlday}{29}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://rubiks.com/history
+      \endverb
+      \verb{url}
+      \verb https://rubiks.com/history
+      \endverb
+    \endentry
     \entry{speedsolving}{misc}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=c58ca960318423dd2a8f18a7b1f7ffda}{%
